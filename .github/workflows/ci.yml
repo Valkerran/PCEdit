@@ -168,6 +168,7 @@ jobs:
         run: |
           deploy/build-windows.ps1
           python tools/ci/smoke_start.py deploy/OUT/publish-win-x64/PCEdit.exe
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Get-ChildItem artifacts/*.zip | ForEach-Object { '{0}: {1:N1} MB' -f $_.Name, ($_.Length / 1MB) }
 
       - name: Package and start — macOS
