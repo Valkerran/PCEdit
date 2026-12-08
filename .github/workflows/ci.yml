@@ -178,6 +178,17 @@ jobs:
           python3 tools/ci/smoke_start.py deploy/OUT/osx-arm64/PCEdit.app/Contents/MacOS/PCEdit
           du -sh deploy/OUT/osx-arm64/PCEdit.app && ls -lh artifacts/*.zip
 
+      # Keep the package for a week, so a change can be tried by hand on an OS nobody here runs.
+      # Not a release: unsigned, built from whatever commit this run tested.
+      - name: Keep the package for testing
+        if: runner.os != 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: PCEdit-${{ runner.os }}-${{ github.sha }}
+          path: artifacts/*.zip
+          retention-days: 7
+          if-no-files-found: error
+
   version-guard:
     runs-on: ubuntu-latest
     steps:
