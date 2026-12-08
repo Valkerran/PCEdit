@@ -1224,6 +1224,15 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "DeparturePlatformHumble": {
+      "displayName": "Extraction Platform (Humble)",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
     "Desktop1": {
       "displayName": "Desktop",
       "category": "furniture",
@@ -1663,6 +1672,15 @@
       "canSupply": true,
       "deprecated": false,
       "addedIn": "1.518",
+      "deprecatedIn": null
+    },
+    "Firefly1Hatched": {
+      "displayName": "Firefly Larva",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
       "deprecatedIn": null
     },
     "Fireplace": {
@@ -3096,6 +3114,15 @@
       "addedIn": "0.3.010",
       "deprecatedIn": null
     },
+    "OutsideGrid": {
+      "displayName": "External Grid",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
     "OutsideLamp1": {
       "displayName": "Outdoor Lamp",
       "category": "structure",
@@ -3508,6 +3535,15 @@
       "canSupply": true,
       "deprecated": false,
       "addedIn": "0.4.004",
+      "deprecatedIn": null
+    },
+    "PulsarShard": {
+      "displayName": "Pulsar Quartz Shard",
+      "category": "gem",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
       "deprecatedIn": null
     },
     "PurificationCapsule": {
@@ -4556,6 +4592,15 @@
     },
     "SpaceMultiplierPressure": {
       "displayName": "Space Pressure Multiplier",
+      "category": "consumable",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
+    "SpaceMultiplierPurification": {
+      "displayName": "Space Purification Multiplier",
       "category": "consumable",
       "canDemand": false,
       "canSupply": false,
@@ -5653,6 +5698,33 @@
       "deprecatedIn": null
     },
     "WreckEntryLocked2": {
+      "displayName": "Access Console",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
+    "WreckEntryLocked3": {
+      "displayName": "Access Console",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
+    "WreckEntryLocked4": {
+      "displayName": "Access Console",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
+    "WreckEntryLocked5": {
       "displayName": "Access Console",
       "category": "structure",
       "canDemand": false,

@@ -61,6 +61,7 @@ ITEMS = collections.OrderedDict([
     ("Amber", ("Amber", "ore")),
     # --- Rare crystals ---
     ("PulsarQuartz", ("Pulsar Quartz", "gem")),
+    ("PulsarShard", ("Pulsar Quartz Shard", "gem")),
     ("SolarQuartz", ("Solar Quartz", "gem")),
     ("MagnetarQuartz", ("Magnetar Quartz", "gem")),
     ("QuasarQuartz", ("Quasar Quartz", "gem")),
@@ -152,6 +153,7 @@ ITEMS = collections.OrderedDict([
     ("PurifiedWater", ("Purified Water", "food")),
     # --- Larvae & eggs ---
     ("Bee1Larvae", ("Bee Larva", "larva")),
+    ("Firefly1Hatched", ("Firefly Larva", "larva")),
     ("Butterfly1Larvae", ("Azurae Butterfly Larva", "larva")),
     ("Butterfly2Larvae", ("Leani Butterfly Larva", "larva")),
     ("Butterfly3Larvae", ("Fensea Butterfly Larva", "larva")),
@@ -205,6 +207,7 @@ ITEMS = collections.OrderedDict([
     ("FuseTradeRocketsSpeed1", ("Trade Rocket Multiplier Fuse", "consumable")),
     ("FuseCartridge", ("Fuse Cartridge", "consumable")),
     ("SpaceMultiplierAnimals", ("Animals Space Booster", "consumable")),
+    ("SpaceMultiplierPurification", ("Space Purification Multiplier", "consumable")),
     ("AnimalFood1", ("T1 Animal Food", "consumable")),
     ("AnimalFood2", ("T2 Animal Food", "consumable")),
     # --- Rockets ---
@@ -330,6 +333,7 @@ ITEMS = collections.OrderedDict([
     ("VehicleLogistic1", ("Vehicle - Logistics", "vehicle")),
     # --- Structures & machines ---
     ("Foundation", ("Foundation Grid", "structure")),
+    ("OutsideGrid", ("External Grid", "structure")),
     ("FoundationAngle", ("Foundation - Angle", "structure")),
     ("FoundationSlope", ("Foundation - Slope", "structure")),
     ("InteriorStairs1", ("Interior Stairs", "structure")),
@@ -445,6 +449,7 @@ ITEMS = collections.OrderedDict([
     ("HarvestingRobot1", ("Harvesting Robot", "structure")),
     ("InterplanetaryExchangePlatform1", ("Interplanetary Exchange Shuttle", "structure")),
     ("DeparturePlatform", ("Extraction Platform", "structure")),
+    ("DeparturePlatformHumble", ("Extraction Platform (Humble)", "structure")),
     ("Teleporter1", ("Teleporter", "structure")),
     ("PortalGenerator1", ("Portal Generator", "structure")),
     ("HologramGenerator", ("Hologram Projector", "structure")),
@@ -459,6 +464,9 @@ ITEMS = collections.OrderedDict([
     ("WallWaterLife", ("Aquatic Life Wall", "structure")),
     ("GenerationGroupVein", ("Resource Vein", "structure")),
     ("WreckEntryLocked2", ("Access Console", "structure")),
+    ("WreckEntryLocked3", ("Access Console", "structure")),
+    ("WreckEntryLocked4", ("Access Console", "structure")),
+    ("WreckEntryLocked5", ("Access Console", "structure")),
     ("EndingExplosives", ("Large Explosive Device", "structure")),
     # --- Furniture & decor ---
     ("Chair1", ("Chair", "furniture")),
