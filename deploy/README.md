@@ -76,10 +76,13 @@ dotnet publish PCEdit.Desktop/PCEdit.Desktop.csproj --no-restore -c Release -r l
 
 ### glibc / base distro — important
 
-An AppImage does **not** bundle glibc. Build on the **oldest practical base** so the
-bundled runtime links against an old glibc and runs on newer distros:
+An AppImage does **not** bundle glibc, and since v1.9.0 the Native AOT `PCEdit` executable
+is linked against the **build host's** glibc ([#182](https://github.com/Valkerran/PCEdit/issues/182)).
+Built on Ubuntu 22.04 it needs **glibc 2.34** - the documented floor (Ubuntu 22.04, Debian 12,
+Fedora 35, RHEL 9 or newer). v1.8.10 and earlier ran a prebuilt runtime that needed only 2.27.
 
-- **Release artifacts** come from the CI job / a container on **Ubuntu 22.04** (or 20.04).
+- **Release artifacts** come from the CI job / a container on **Ubuntu 22.04**.
+  `build-appimage.sh` fails if the extracted AppImage needs a newer glibc than 2.34.
 - A build from a bleeding-edge distro (or WSL Ubuntu 24.04) silently raises the glibc
   floor and breaks older targets — use those only to *build for testing*, never to ship.
 
@@ -173,7 +176,7 @@ wsl --list --online
 | Fedora | RPM, recent glibc, SELinux | `wsl --install -d FedoraLinux-42` |
 | openSUSE Tumbleweed | rolling, bleeding-edge libs | `wsl --install -d openSUSE-Tumbleweed` |
 | Arch | rolling, minimal — `wsl --import` an `archlinux` container rootfs | (see PupNet-Deploy / Arch docs) |
-| Ubuntu 20.04 *(optional)* | oldest realistic glibc floor | `wsl --install -d Ubuntu-20.04` |
+| Ubuntu 20.04 *(optional)* | glibc 2.31: below the v1.9.0 floor, should refuse to start | `wsl --install -d Ubuntu-20.04` |
 
 ### 2. Per-distro runtime dependencies
 FUSE is optional if you always pass `--appimage-extract-and-run`.
@@ -255,7 +258,7 @@ the release's `SHA256SUMS.txt`), not a local rebuild, driven headlessly with `Xv
 | Distro | glibc | System ICU | Result | Date |
 |---|---|---|---|---|
 | Ubuntu 22.04 (WSL2, build host) | 2.35 | 70 | ✅ 15/15 | 2026-09-01 |
-| Ubuntu 20.04 | 2.31 | 66 | ✅ 15/15 | 2026-09-01 |
+| Ubuntu 20.04 | 2.31 | 66 | ✅ 15/15 (v1.2.2; below the glibc 2.34 floor from v1.9.0) | 2026-09-01 |
 | Ubuntu 24.04 | 2.39 | 74 | ✅ 15/15 — bundled ICU proven to win over the system's | 2026-09-01 |
 | Debian 13 (trixie) | 2.41 | 76 | ✅ 15/15 | 2026-09-01 |
 | Fedora 43 | 2.42 | 77 | ✅ 15/15 | 2026-09-01 |

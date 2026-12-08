@@ -5,7 +5,7 @@ to a GitHub Release:
 
 | Platform | Artifact | Built on |
 |---|---|---|
-| Linux | `PCEdit-<version>-<build>.x86_64.AppImage` | `ubuntu-22.04` (oldest practical glibc) |
+| Linux | `PCEdit-<version>-<build>.x86_64.AppImage` | `ubuntu-22.04` (sets the glibc 2.34 floor) |
 | Windows | `PCEdit-<version>-win-x64.zip` | `windows-latest` |
 | macOS (Intel) | `PCEdit-<version>-macos-x64.zip` | `macos-latest` |
 | macOS (Apple Silicon) | `PCEdit-<version>-macos-arm64.zip` | `macos-latest` |

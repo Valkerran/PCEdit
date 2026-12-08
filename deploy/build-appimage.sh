@@ -117,5 +117,16 @@ trap 'rm -rf "$_icu_check"' EXIT
 ( cd "$_icu_check" && "$APPIMAGE" --appimage-extract >/dev/null )
 "$SCRIPT_DIR/verify-app-local-icu.sh" "$_icu_check/squashfs-root"
 
+# Native AOT links PCEdit against the build host's glibc (issue #182). 2.34 is the floor v1.9.0
+# documents (Ubuntu 22.04); a build from a newer host would silently raise it, so it must not ship.
+GLIBC_FLOOR=GLIBC_2.34
+_needs="$(find "$_icu_check/squashfs-root" -type f \( -name PCEdit -o -name '*.so*' \) -exec objdump -T {} + 2>/dev/null \
+    | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
+if [ "$(printf '%s\n' "$_needs" "$GLIBC_FLOOR" | sort -V | tail -1)" != "$GLIBC_FLOOR" ]; then
+    echo "!! The AppImage needs $_needs, above the documented $GLIBC_FLOOR: build on Ubuntu 22.04." >&2
+    exit 1
+fi
+echo ">> glibc floor: $_needs (documented: $GLIBC_FLOOR)"
+
 echo ">> Done. Artifacts in $ARTIFACTS:"
 ls -la "$ARTIFACTS"/*.AppImage

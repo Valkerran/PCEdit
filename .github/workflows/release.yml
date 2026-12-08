@@ -92,7 +92,8 @@ jobs:
 
   linux:
     needs: [version, checks]
-    # Oldest practical glibc base so the bundled runtime runs on newer distros.
+    # The glibc floor: the Native AOT executable links against this host's glibc (2.34 from
+    # Ubuntu 22.04, issue #182), and build-appimage.sh refuses an AppImage that needs newer.
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

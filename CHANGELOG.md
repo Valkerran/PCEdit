@@ -11,13 +11,17 @@ What changed in each release of PCEdit. Downloads for every version are on the
   appears in about a tenth of a second instead of almost one second, and it uses roughly 40% less
   memory. ([#182](https://github.com/Valkerran/PCEdit/issues/182))
 
-- **Smaller downloads on every platform.** The Linux build is half the size it was (78 MB
-  unpacked instead of 147 MB, 33 MB compressed instead of 63 MB). The Windows zip no longer
-  carries 105 MB of debugging files nobody needs, and Windows and macOS shrink with the native
-  build too.
+- **Much smaller downloads.** The Windows zip is 17 MB instead of 77 MB, and the Apple Silicon
+  Mac zip 17 MB instead of 47 MB. On Linux the app inside the AppImage is 78 MB instead of 147 MB
+  (33 MB compressed instead of 63 MB).
+
+- **Linux now needs glibc 2.34 or newer:** Ubuntu 22.04, Debian 12, Fedora 35, RHEL / Rocky 9,
+  openSUSE Leap 16 or later, and any current rolling distro. Older ones - Ubuntu 20.04, Debian 11,
+  RHEL / Rocky 8, openSUSE Leap 15 - can keep using v1.8.10. Windows and macOS requirements do not
+  change.
 
 Nothing else changes: the same pages, the same languages, and saves written byte for byte as
-before. No new requirements - nothing to install, on Linux, Windows or macOS.
+before. There is still nothing to install.
 
 ## v1.8.10
 
