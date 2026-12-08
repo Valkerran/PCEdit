@@ -140,10 +140,10 @@ phone home, so the project's own pipelines opt out of the SDK's telemetry too (#
 
 CI (`.github/workflows/ci.yml`) restores in locked mode, runs the three test projects, builds
 `PCEdit.Desktop`, fails if the Avalonia build-telemetry targets are imported, checks a `linux-x64`
-publish carries app-local ICU, and fails if the localization satellites, the AppStream metadata or
+Native AOT publish carries app-local ICU and starts (under `xvfb-run`), and fails if the localization satellites, the AppStream metadata or
 the item catalog are out of sync with their generators. `test-cross-os` repeats the locked
-restore and runs the same three test projects on Windows and macOS runners (the Linux-only checks
-stay in `build-test`), and `version-guard` fails if `<VersionPrefix>` is malformed or
+restore and runs the same three test projects on Windows and macOS runners, then packages each with its
+`deploy/` script and starts the result (the Linux-only checks stay in `build-test`), and `version-guard` fails if `<VersionPrefix>` is malformed or
 behind the latest release tag. Dependabot (`.github/dependabot.yml`) proposes NuGet and Actions
 updates weekly; if one misses a lock file (dependabot-core#13950), CI fails it with `NU1004` — run
 `dotnet restore` on the branch and commit the lock. `release.yml` runs on a `vX.Y.Z`
@@ -418,7 +418,13 @@ if any lock file names `Microsoft.Testing.Extensions.Telemetry` (#143). It carri
 
 XAML notes:
 - Avalonia 12 uses `xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"` (**not** `2009`).
-- Compiled bindings are **off** (`AvaloniaUseCompiledBindingsByDefault=false`) — reflection bindings.
+- Compiled bindings are **on** (`AvaloniaUseCompiledBindingsByDefault=true`, #182): every view and
+  `DataTemplate` declares `x:DataType`, and a binding that leaves its data context casts its way
+  back (`$parent[UserControl].((vm:InventoriesViewModel)DataContext).MoveStackCommand`). A wrong
+  path fails the build. `{m:LocFormat}` takes its arguments as bindings, not paths:
+  `{m:LocFormat Key=Shell_File, Arg={Binding FilePath}}` (`Arg2` for a second one).
+- `ViewLocator` maps each view model to its view in an explicit `switch`, not by reflection: a new
+  page needs a line there (`LocalizedBindingTests` fails until it has one).
 - `<AssemblyName>PCEdit</AssemblyName>`, so asset URIs are `avares://PCEdit/...` and the published
   executable is `PCEdit` (which is what the AppImage packaging expects).
 - The Inventories list virtualizes (a `ListBox`, **not** wrapped in a `ScrollViewer`) — a wrapping
@@ -438,8 +444,8 @@ XAML notes:
 `ILocalizer` (`Localization/Localizer.cs`) exposes `this[key]` + `Format(key, args)` and raises
 `CultureChanged` on `SetCulture`. `Loc.Instance` is the DI singleton, also the source for the Avalonia
 XAML markup extensions `{m:Loc}` / `{m:LocFormat}`. They bind `ILocalizer.Current` with a converter
-(**not** the string indexer — Avalonia's reflection binding does not re-read an `[key]` path on an
-`Item[]` notification), so text re-reads live on a language change. Status strings held in ViewModels
+(built in code with `CompiledBinding.Create`; **not** the string indexer, whose `[key]` path is not
+re-read on an `Item[]` notification), so text re-reads live on a language change. Status strings held in ViewModels
 are stored as a *key* + args and re-formatted on `CultureChanged`.
 
 To add or change a UI string:
@@ -461,8 +467,14 @@ repo root — mirrored by `Disclaimer_Body` in the catalog and the AppStream `<d
 
 ## Packaging
 
-`deploy/` holds one build script per platform, all self-contained and all defaulting the version to
-`Directory.Build.props` `<VersionPrefix>`:
+`deploy/` holds one build script per platform, all defaulting the version to
+`Directory.Build.props` `<VersionPrefix>`. Every build is **Native AOT** (`PublishAot` in
+`PCEdit.Desktop.csproj`, #182): one native executable plus Avalonia's native libraries, no .NET
+runtime or IL assemblies. It needs the platform's C toolchain at publish time (Linux: `clang` +
+`zlib1g-dev`; Windows: the MSVC C++ build tools; macOS: Xcode command-line tools) and cannot
+cross-compile between OSes. `PublishTrimmed=false` is refused under AOT, so no script passes it.
+CI publishes and starts the real app on all three OSes (`tools/ci/smoke_start.py`: still running
+after 10 s) - a missing AOT metadata path shows only at run time.
 
 - `build-appimage.sh` — Linux x86_64 AppImage via PupNet Deploy. `deploy/README.md` has the
   **glibc / oldest-practical-base** rule, the CJK-font (OS-fallback) note, and the WSL distro-matrix
@@ -485,7 +497,9 @@ meta-package): restore must not depend on the RID, or the single locked restore 
 `--no-restore` publish relies on would leave the Linux build without ICU. Its assets live under
 `runtimes/linux-x64/native`, so Windows and macOS publishes carry none of it; only the *switch* is
 RID-conditional. Do not widen the switch to other Linux RIDs without a package that carries ICU
-for them.
+for them. Under AOT the switch is compiled into the executable and ICU is loaded by bare file name
+before `Main`, so the executable also carries a `$ORIGIN` runpath (`LinkerArg` in the csproj);
+`verify-app-local-icu.sh` checks both.
 
 Release automation and the versioning rules live in `RELEASING.md`.
 

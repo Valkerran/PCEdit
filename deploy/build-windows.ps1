@@ -43,7 +43,7 @@ if ($LASTEXITCODE -ne 0) { throw "dotnet restore failed ($LASTEXITCODE)" }
 Write-Host ">> dotnet publish win-x64 (self-contained) $Version"
 dotnet publish $project --no-restore `
     -c Release -r win-x64 --self-contained true `
-    -p:Version=$Version -p:DebugType=None -p:DebugSymbols=false -p:PublishTrimmed=false `
+    -p:Version=$Version -p:DebugType=None -p:DebugSymbols=false `
     -o $publish
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed ($LASTEXITCODE)" }
 

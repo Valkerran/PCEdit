@@ -102,6 +102,10 @@ jobs:
         with:
           global-json-file: global.json
 
+      # Native AOT links with clang and zlib (issue #182).
+      - name: Native AOT toolchain
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang zlib1g-dev
+
       - name: Build AppImage
         run: deploy/build-appimage.sh "${{ needs.version.outputs.release }}"
 

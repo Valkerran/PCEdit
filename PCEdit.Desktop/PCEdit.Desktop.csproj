@@ -16,7 +16,13 @@
              build time, so a wrong path fails the build instead of showing empty text, and no
              binding needs reflection - which Native AOT cannot rely on (issue #182). -->
         <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
-        <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+        <!-- Native AOT (issue #182): the published app is one native executable with the runtime
+             compiled in - it starts in about a tenth of the time and ships far less. Everything it
+             needs is resolved at build time: compiled XAML bindings, source-generated JSON and an
+             explicit view locator. (BuiltInComInteropSupport is gone with it: NativeAOT has no
+             built-in COM, PCEdit has no COM code, and Avalonia brings its own COM layer.) -->
+        <PublishAot>true</PublishAot>
+        <StripSymbols>true</StripSymbols>
         <RuntimeIdentifiers>linux-x64;win-x64;osx-x64;osx-arm64</RuntimeIdentifiers>
         <!-- All 15 UI-language satellites of PCEdit.App.Core must ship. -->
         <SatelliteResourceLanguages>en;en-GB;fr;de;es-ES;zh-Hans;ru;pl;pt-PT;ko;ja;pt-BR;it;zh-Hant;tr</SatelliteResourceLanguages>
@@ -65,6 +71,10 @@
 
     <ItemGroup Condition="'$(BundleAppLocalIcu)' == 'true'">
         <RuntimeHostConfigurationOption Include="System.Globalization.AppLocalIcu" Value="$(AppLocalIcuVersion)" Trim="false" />
+        <!-- A Native AOT executable loads ICU by bare file name, before Main runs, and has no host
+             to point the loader at its own folder: without a $ORIGIN runpath every launch
+             FailFasts with "Failed to load app-local ICU". -->
+        <LinkerArg Include="-Wl,-rpath,'$ORIGIN'" />
     </ItemGroup>
 
     <ItemGroup>

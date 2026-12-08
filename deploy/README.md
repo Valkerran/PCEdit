@@ -1,7 +1,13 @@
 # Packaging
 
-The Avalonia desktop head (`PCEdit.Desktop`) ships **self-contained** on all three
-platforms — the .NET runtime is bundled, so no .NET install is needed on the target.
+The Avalonia desktop head (`PCEdit.Desktop`) ships as **Native AOT** on all three
+platforms ([#182](https://github.com/Valkerran/PCEdit/issues/182)) — one native
+executable with the runtime compiled in, so no .NET install is needed on the target.
+
+A Native AOT publish needs the platform's C toolchain and builds only for the OS it runs
+on: Linux `clang` + `zlib1g-dev`, Windows the MSVC C++ build tools ("Desktop development
+with C++"), macOS the Xcode command-line tools. The GitHub runners have them (the Linux
+jobs `apt-get install` the two packages).
 
 | Platform | Output | Script |
 |---|---|---|
@@ -99,7 +105,9 @@ all ([issue #4](https://github.com/Valkerran/PCEdit/issues/4)).
 (`<AppLocalIcuVersion>`) and, for the `linux-x64` RID, sets the
 `System.Globalization.AppLocalIcu` runtimeconfig switch to the same version, so the
 runtime loads `libicu{uc,i18n,data}.so.<version>` from the app folder and never probes
-the system. The package version and the switch value **must stay identical** — the
+the system. Under Native AOT the switch is compiled into the executable, and the
+executable carries a `$ORIGIN` runpath so the loader finds those libraries next to it. The
+package version and the switch value **must stay identical** — the
 switch *is* the filename suffix. The package is referenced for every build (so restore
 does not depend on the RID — see *NuGet lock files* above), but its libraries sit under
 `runtimes/linux-x64/`, so Windows (OS ICU) and macOS (`libicucore`) publishes carry none of
@@ -112,7 +120,8 @@ Two consequences worth knowing:
   system happened to ship — more deterministic, but it does not track distro updates.
 
 Neither the libraries nor the switch are visible to `ldd` (the load is a `dlopen`, not a
-link-time dependency), so `verify-app-local-icu.sh` checks both. `build-appimage.sh` runs
+link-time dependency), so `verify-app-local-icu.sh` checks the libraries, the switch and
+the runpath. `build-appimage.sh` runs
 it on the extracted AppImage and CI runs it on a `linux-x64` publish; either failing means
 the build would not start on a distro without libicu.
 
@@ -206,7 +215,7 @@ deploy/build-windows.ps1                 # version from Directory.Build.props
 deploy/build-windows.ps1 -Version 1.2.0  # explicit
 ```
 
-`dotnet publish -r win-x64 --self-contained`, then `Compress-Archive` the publish
+`dotnet publish -r win-x64` (Native AOT), then `Compress-Archive` the publish
 folder to `artifacts/PCEdit-<version>-win-x64.zip`. The user unzips and runs
 `PCEdit.exe` — no installer, no .NET prerequisite. DPI awareness comes from
 `PCEdit.Desktop/app.manifest`. The build is **not** code-signed, so SmartScreen shows a
@@ -219,14 +228,14 @@ deploy/build-macos.sh osx-arm64          # Apple Silicon
 deploy/build-macos.sh osx-x64 1.2.0      # Intel, explicit version
 ```
 
-`dotnet publish -r <rid> --self-contained` into a hand-assembled `PCEdit.app`
+`dotnet publish -r <rid>` (Native AOT) into a hand-assembled `PCEdit.app`
 (`Contents/MacOS/` = publish output, generated `Contents/Info.plist`,
 `Contents/Resources/PCEdit.icns` built from `icon/pcedit.512x512.png` via `sips` +
 `iconutil`). On a non-macOS host the `.icns` step is skipped. The bundle is zipped with
 `ditto` (falls back to `zip`) to `artifacts/PCEdit-<version>-macos-<arch>.zip`.
 
-`macos-latest` runners are Apple Silicon; the `osx-x64` build is a self-contained
-cross-publish and runs on Intel Macs (and on Apple Silicon under Rosetta).
+`macos-latest` runners are Apple Silicon; the `osx-x64` build is a cross-architecture
+Native AOT publish and runs on Intel Macs (and on Apple Silicon under Rosetta).
 
 **Not signed or notarised.** Gatekeeper quarantines it — first launch needs a
 right-click → **Open**, or:
