@@ -15,11 +15,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia.Headless.XUnit" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Headless.XUnit" Version="12.2.1" />
     <!-- Same exclusion, for the same reason, as in PCEdit.Desktop.csproj: without it this
          project's build would import Avalonia's build-time telemetry task. -->
     <PackageReference Include="Avalonia.BuildServices" Version="11.3.2" ExcludeAssets="all" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.1" />
     <!-- xunit.v3.mtp-off, not xunit.v3: the plain package brings in Microsoft.Testing.Platform
          and with it Microsoft.Testing.Extensions.Telemetry. Nothing here uses that platform
          (the tests run through xunit.runner.visualstudio), so it is left out of the graph
@@ -28,7 +28,7 @@
     <!-- Pinned until Avalonia headless supports xUnit 4; remove the matching Dependabot ignore
          when resolved: https://github.com/AvaloniaUI/Avalonia/issues/22072 -->
     <PackageReference Include="xunit.v3.mtp-off" Version="3.2.2" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
   </ItemGroup>
 
   <ItemGroup>
