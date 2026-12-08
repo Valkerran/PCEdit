@@ -87,6 +87,11 @@ public sealed class JsonRecordSerializer : IJsonRecordSerializer
         }
 
         var keys = NullableKeysByType.GetOrAdd(typeInfo.Type, _ => NullableKeys(typeInfo));
+        return FirstTopLevelNullIn(json, keys);
+    }
+
+    private static string? FirstTopLevelNullIn(string json, FrozenSet<string> keys)
+    {
         try
         {
             var reader = new Utf8JsonReader(Encoding.UTF8.GetBytes(json));
