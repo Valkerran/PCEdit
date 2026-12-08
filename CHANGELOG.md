@@ -4,6 +4,19 @@ What changed in each release of PCEdit. Downloads for every version are on the
 [Releases page](https://github.com/Valkerran/PCEdit/releases); the newest is on the
 [latest release](https://github.com/Valkerran/PCEdit/releases/latest) page.
 
+## v1.8.10
+
+- **Readable names for items new in game 2.104.** The purification booster rocket, which a
+  2.104 save keeps once it has been launched, now shows as "Space Purification Multiplier"
+  rather than its raw in-game id. Seven more things the game names but PCEdit did not now show
+  their in-game names too: Pulsar Quartz Shard, Firefly Larva, External Grid, the Humble
+  Extraction Platform, and three more Access Consoles.
+
+- **Checked against game 2.104** (Steam): its saves use the same format as 2.103, open, and save
+  back byte for byte. No 2.104 Xbox / PC Game Pass save has been checked yet.
+
+Nothing else changes: same downloads, same size, on every platform.
+
 ## v1.8.9
 
 - **Fixed: Escape closes the Move, Logistics and Repair dialogs.** Like their Cancel button, and

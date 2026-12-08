@@ -23,7 +23,7 @@ public sealed class PlanetHashTests
         Assert.Equal(expected, PlanetHash.Of(planetId));
     }
 
-    // Every fixture here is a single-planet save (2.008 Prime / 2.102 + 2.103 Humble), so every
+    // Every fixture here is a single-planet save (2.103 Prime / 2.102 + 2.103 Humble), so every
     // placed world object must carry that planet's hash.
     [Theory]
     [InlineData("Standard-2.json")]
