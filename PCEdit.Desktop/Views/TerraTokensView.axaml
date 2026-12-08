@@ -21,12 +21,12 @@
                             <StackPanel Grid.Column="0" Spacing="2">
                                 <TextBlock Text="{m:Loc TerraTokens_CurrentBalance}" Classes="caption" FontSize="12" />
                                 <TextBlock Text="{Binding TerraTokens}" FontSize="20" FontWeight="Bold"
-                                           AutomationProperties.Name="{m:LocFormat Key=TerraTokens_CurrentBalanceA11y, Path=TerraTokens}" />
+                                           AutomationProperties.Name="{m:LocFormat Key=TerraTokens_CurrentBalanceA11y, Arg={Binding TerraTokens}}" />
                             </StackPanel>
                             <StackPanel Grid.Column="1" Spacing="2">
                                 <TextBlock Text="{m:Loc TerraTokens_AllTimeEarned}" Classes="caption" FontSize="12" />
                                 <TextBlock Text="{Binding AllTimeTerraTokens}" FontSize="20" FontWeight="Bold"
-                                           AutomationProperties.Name="{m:LocFormat Key=TerraTokens_AllTimeEarnedA11y, Path=AllTimeTerraTokens}" />
+                                           AutomationProperties.Name="{m:LocFormat Key=TerraTokens_AllTimeEarnedA11y, Arg={Binding AllTimeTerraTokens}}" />
                             </StackPanel>
                         </Grid>
 

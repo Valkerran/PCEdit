@@ -1,7 +1,13 @@
 # Packaging
 
-The Avalonia desktop head (`PCEdit.Desktop`) ships **self-contained** on all three
-platforms — the .NET runtime is bundled, so no .NET install is needed on the target.
+The Avalonia desktop head (`PCEdit.Desktop`) ships as **Native AOT** on all three
+platforms ([#182](https://github.com/Valkerran/PCEdit/issues/182)) — one native
+executable with the runtime compiled in, so no .NET install is needed on the target.
+
+A Native AOT publish needs the platform's C toolchain and builds only for the OS it runs
+on: Linux `clang` + `zlib1g-dev`, Windows the MSVC C++ build tools ("Desktop development
+with C++"), macOS the Xcode command-line tools. The GitHub runners have them (the Linux
+jobs `apt-get install` the two packages).
 
 | Platform | Output | Script |
 |---|---|---|
@@ -70,10 +76,13 @@ dotnet publish PCEdit.Desktop/PCEdit.Desktop.csproj --no-restore -c Release -r l
 
 ### glibc / base distro — important
 
-An AppImage does **not** bundle glibc. Build on the **oldest practical base** so the
-bundled runtime links against an old glibc and runs on newer distros:
+An AppImage does **not** bundle glibc, and since v1.9.0 the Native AOT `PCEdit` executable
+is linked against the **build host's** glibc ([#182](https://github.com/Valkerran/PCEdit/issues/182)).
+Built on Ubuntu 22.04 it needs **glibc 2.34** - the documented floor (Ubuntu 22.04, Debian 12,
+Fedora 35, RHEL 9 or newer). v1.8.10 and earlier ran a prebuilt runtime that needed only 2.27.
 
-- **Release artifacts** come from the CI job / a container on **Ubuntu 22.04** (or 20.04).
+- **Release artifacts** come from the CI job / a container on **Ubuntu 22.04**.
+  `build-appimage.sh` fails if the extracted AppImage needs a newer glibc than 2.34.
 - A build from a bleeding-edge distro (or WSL Ubuntu 24.04) silently raises the glibc
   floor and breaks older targets — use those only to *build for testing*, never to ship.
 
@@ -99,7 +108,9 @@ all ([issue #4](https://github.com/Valkerran/PCEdit/issues/4)).
 (`<AppLocalIcuVersion>`) and, for the `linux-x64` RID, sets the
 `System.Globalization.AppLocalIcu` runtimeconfig switch to the same version, so the
 runtime loads `libicu{uc,i18n,data}.so.<version>` from the app folder and never probes
-the system. The package version and the switch value **must stay identical** — the
+the system. Under Native AOT the switch is compiled into the executable, and the
+executable carries a `$ORIGIN` runpath so the loader finds those libraries next to it. The
+package version and the switch value **must stay identical** — the
 switch *is* the filename suffix. The package is referenced for every build (so restore
 does not depend on the RID — see *NuGet lock files* above), but its libraries sit under
 `runtimes/linux-x64/`, so Windows (OS ICU) and macOS (`libicucore`) publishes carry none of
@@ -112,7 +123,8 @@ Two consequences worth knowing:
   system happened to ship — more deterministic, but it does not track distro updates.
 
 Neither the libraries nor the switch are visible to `ldd` (the load is a `dlopen`, not a
-link-time dependency), so `verify-app-local-icu.sh` checks both. `build-appimage.sh` runs
+link-time dependency), so `verify-app-local-icu.sh` checks the libraries, the switch and
+the runpath. `build-appimage.sh` runs
 it on the extracted AppImage and CI runs it on a `linux-x64` publish; either failing means
 the build would not start on a distro without libicu.
 
@@ -164,7 +176,7 @@ wsl --list --online
 | Fedora | RPM, recent glibc, SELinux | `wsl --install -d FedoraLinux-42` |
 | openSUSE Tumbleweed | rolling, bleeding-edge libs | `wsl --install -d openSUSE-Tumbleweed` |
 | Arch | rolling, minimal — `wsl --import` an `archlinux` container rootfs | (see PupNet-Deploy / Arch docs) |
-| Ubuntu 20.04 *(optional)* | oldest realistic glibc floor | `wsl --install -d Ubuntu-20.04` |
+| Ubuntu 20.04 *(optional)* | glibc 2.31: below the v1.9.0 floor, should refuse to start | `wsl --install -d Ubuntu-20.04` |
 
 ### 2. Per-distro runtime dependencies
 FUSE is optional if you always pass `--appimage-extract-and-run`.
@@ -206,7 +218,7 @@ deploy/build-windows.ps1                 # version from Directory.Build.props
 deploy/build-windows.ps1 -Version 1.2.0  # explicit
 ```
 
-`dotnet publish -r win-x64 --self-contained`, then `Compress-Archive` the publish
+`dotnet publish -r win-x64` (Native AOT), then `Compress-Archive` the publish
 folder to `artifacts/PCEdit-<version>-win-x64.zip`. The user unzips and runs
 `PCEdit.exe` — no installer, no .NET prerequisite. DPI awareness comes from
 `PCEdit.Desktop/app.manifest`. The build is **not** code-signed, so SmartScreen shows a
@@ -219,14 +231,14 @@ deploy/build-macos.sh osx-arm64          # Apple Silicon
 deploy/build-macos.sh osx-x64 1.2.0      # Intel, explicit version
 ```
 
-`dotnet publish -r <rid> --self-contained` into a hand-assembled `PCEdit.app`
+`dotnet publish -r <rid>` (Native AOT) into a hand-assembled `PCEdit.app`
 (`Contents/MacOS/` = publish output, generated `Contents/Info.plist`,
 `Contents/Resources/PCEdit.icns` built from `icon/pcedit.512x512.png` via `sips` +
 `iconutil`). On a non-macOS host the `.icns` step is skipped. The bundle is zipped with
 `ditto` (falls back to `zip`) to `artifacts/PCEdit-<version>-macos-<arch>.zip`.
 
-`macos-latest` runners are Apple Silicon; the `osx-x64` build is a self-contained
-cross-publish and runs on Intel Macs (and on Apple Silicon under Rosetta).
+`macos-latest` runners are Apple Silicon; the `osx-x64` build is a cross-architecture
+Native AOT publish and runs on Intel Macs (and on Apple Silicon under Rosetta).
 
 **Not signed or notarised.** Gatekeeper quarantines it — first launch needs a
 right-click → **Open**, or:
@@ -246,7 +258,7 @@ the release's `SHA256SUMS.txt`), not a local rebuild, driven headlessly with `Xv
 | Distro | glibc | System ICU | Result | Date |
 |---|---|---|---|---|
 | Ubuntu 22.04 (WSL2, build host) | 2.35 | 70 | ✅ 15/15 | 2026-09-01 |
-| Ubuntu 20.04 | 2.31 | 66 | ✅ 15/15 | 2026-09-01 |
+| Ubuntu 20.04 | 2.31 | 66 | ✅ 15/15 (v1.2.2; below the glibc 2.34 floor from v1.9.0) | 2026-09-01 |
 | Ubuntu 24.04 | 2.39 | 74 | ✅ 15/15 — bundled ICU proven to win over the system's | 2026-09-01 |
 | Debian 13 (trixie) | 2.41 | 76 | ✅ 15/15 | 2026-09-01 |
 | Fedora 43 | 2.42 | 77 | ✅ 15/15 | 2026-09-01 |

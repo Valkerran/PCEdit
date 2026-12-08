@@ -12,8 +12,20 @@
 
         <!-- Version comes from <VersionPrefix> in the repo-root Directory.Build.props.
              The packaging scripts / Release workflow override it with -p:Version=<tag>. -->
-        <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
-        <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+        <!-- Compiled bindings: the XAML compiler resolves every {Binding} against its x:DataType at
+             build time, so a wrong path fails the build instead of showing empty text, and no
+             binding needs reflection - which Native AOT cannot rely on (issue #182). -->
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+        <!-- Native AOT (issue #182): the published app is one native executable with the runtime
+             compiled in - it starts in about a tenth of the time and ships far less. Everything it
+             needs is resolved at build time: compiled XAML bindings, source-generated JSON and an
+             explicit view locator. (BuiltInComInteropSupport is gone with it: NativeAOT has no
+             built-in COM, PCEdit has no COM code, and Avalonia brings its own COM layer.) -->
+        <PublishAot>true</PublishAot>
+        <StripSymbols>true</StripSymbols>
+        <!-- The stripped symbols (PCEdit.dbg / .pdb / .dSYM, 67 MB on Linux) stay in obj/, so a
+             publish without DebugType=None does not ship them either. -->
+        <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
         <RuntimeIdentifiers>linux-x64;win-x64;osx-x64;osx-arm64</RuntimeIdentifiers>
         <!-- All 15 UI-language satellites of PCEdit.App.Core must ship. -->
         <SatelliteResourceLanguages>en;en-GB;fr;de;es-ES;zh-Hans;ru;pl;pt-PT;ko;ja;pt-BR;it;zh-Hant;tr</SatelliteResourceLanguages>
@@ -62,6 +74,10 @@
 
     <ItemGroup Condition="'$(BundleAppLocalIcu)' == 'true'">
         <RuntimeHostConfigurationOption Include="System.Globalization.AppLocalIcu" Value="$(AppLocalIcuVersion)" Trim="false" />
+        <!-- A Native AOT executable loads ICU by bare file name, before Main runs, and has no host
+             to point the loader at its own folder: without a $ORIGIN runpath every launch
+             FailFasts with "Failed to load app-local ICU". -->
+        <LinkerArg Include="-Wl,-rpath,'$ORIGIN'" />
     </ItemGroup>
 
     <ItemGroup>
@@ -102,6 +118,18 @@
     <ItemGroup>
         <ProjectReference Include="..\PCEdit.App.Core\PCEdit.App.Core.csproj" />
     </ItemGroup>
+
+    <!--
+        SkiaSharp and HarfBuzzSharp ship native .pdb files as runtime assets of their Windows
+        packages. DebugType=None only covers PCEdit's own symbols, so these were copied into the
+        win-x64 publish: 105 MB of its 217 MB, and 27 MB of the 77 MB zip. Nobody running the app
+        needs them.
+    -->
+    <Target Name="DropNativeSymbolsFromPublish" AfterTargets="ComputeResolvedFilesToPublishList">
+        <ItemGroup>
+            <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+        </ItemGroup>
+    </Target>
 
     <!-- The headless UI tests reach App.BuildServices and AppPaths.RootOverride. -->
     <ItemGroup>

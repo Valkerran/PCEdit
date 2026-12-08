@@ -604,7 +604,7 @@ public sealed class InventoryEditorTests
             DemandGroups = "Iron,Cobalt",
             SupplyGroups = "Magnesium",
             Priority = 2,
-            ExtensionData = new() { ["futureField"] = System.Text.Json.JsonSerializer.SerializeToElement("keep-me") }
+            ExtensionData = new() { ["futureField"] = System.Text.Json.JsonDocument.Parse("\"keep-me\"").RootElement.Clone() }
         };
         store.Seed(Path, save);
         var localizer = new Localizer();

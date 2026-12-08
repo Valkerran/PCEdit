@@ -13,7 +13,7 @@
             <TextBlock Text="{m:Loc Disclaimer_ShortNotice}" Classes="caption" TextAlignment="Center" />
 
             <TextBlock HorizontalAlignment="Center"
-                       Text="{m:LocFormat Key=OpenFile_CurrentlyLoaded, Path=Workspace.FilePath, FallbackKey=OpenFile_NoFileLoaded}" />
+                       Text="{m:LocFormat Key=OpenFile_CurrentlyLoaded, Arg={Binding Workspace.FilePath}, FallbackKey=OpenFile_NoFileLoaded}" />
 
             <Button Classes="accent" HorizontalAlignment="Center"
                     Content="{m:Loc OpenFile_ChooseButton}"

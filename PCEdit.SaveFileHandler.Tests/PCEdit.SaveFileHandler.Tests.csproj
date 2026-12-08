@@ -5,6 +5,10 @@
     <OutputType>Exe</OutputType>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- The app uses source-generated JSON only, which Native AOT needs (issue #182). With
+         reflection off here, any serializer call that lacks generated metadata throws, so the
+         suite proves every JSON path the app takes is covered. -->
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 

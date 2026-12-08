@@ -160,6 +160,22 @@ public sealed class ItemCatalogTests
         }
     }
 
+    // Keys a catalog entry leaves out keep the defaults the document classes declare - "misc" as
+    // the fallback category, empty names - however the JSON is read (issue #182).
+    [Fact]
+    public void KeysLeftOut_KeepTheirDeclaredDefaults()
+    {
+        var catalog = CatalogFrom("""{"categories":{"misc":{"icon":"cat_misc.png"}},"items":{"Rod":{},"Ore":{"icon":"ore.png"}}}""");
+
+        var rod = catalog.ResolveInfo("Rod");
+        Assert.Equal("Rod", rod.DisplayName);
+        Assert.Equal("cat_misc.png", rod.IconFile);
+        Assert.False(rod.CanDemand);
+        Assert.Null(rod.AddedIn);
+        Assert.Equal("cat_misc.png", catalog.ResolveInfo("Unknown").IconFile);
+        Assert.Equal("ore.png", catalog.Resolve("Ore").IconFile);
+    }
+
     private static ItemCatalog CatalogFrom(string json)
         => new(new MemoryStream(Encoding.UTF8.GetBytes(json)));
 

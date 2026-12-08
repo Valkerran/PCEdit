@@ -15,5 +15,5 @@ public sealed record ReadMessage
     /// load→save round-trip preserves them instead of silently dropping them.
     /// </summary>
     [JsonExtensionData]
-    public Dictionary<string, JsonElement>? ExtensionData { get; init; }
+    public Dictionary<string, JsonElement>? ExtensionData { get; set; }
 }

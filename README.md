@@ -40,8 +40,10 @@ code that reads it.
 ## Download
 
 **Linux:** grab the `.AppImage` (e.g. `PCEdit-1.5.0-16.x86_64.AppImage`) from the
-[latest release](https://github.com/Valkerran/PCEdit/releases/latest). It bundles the .NET
-runtime and ICU — no install needed, on any distro.
+[latest release](https://github.com/Valkerran/PCEdit/releases/latest). It is a native
+build that carries its own ICU — no install needed. It needs glibc 2.34 or newer (Ubuntu 22.04,
+Debian 12, Fedora 35, RHEL 9 or later); on an older distro, use
+[v1.8.10](https://github.com/Valkerran/PCEdit/releases/tag/v1.8.10).
 
 ```bash
 chmod +x PCEdit-*.AppImage
@@ -151,7 +153,7 @@ changes is in [CLAUDE.md](CLAUDE.md).
 deploy/build-appimage.sh
 ```
 
-Build on the oldest practical glibc base (Ubuntu 22.04) — see [deploy/README.md](deploy/README.md).
+Build on Ubuntu 22.04, which sets the glibc 2.34 floor — see [deploy/README.md](deploy/README.md).
 
 ## License
 

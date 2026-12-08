@@ -5,6 +5,10 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <RootNamespace>PCEdit.App.Core</RootNamespace>
+        <!-- The desktop app is published as Native AOT (issue #182): code that needs reflection or
+             runtime code generation fails the build here instead of failing at run time there. -->
+        <IsAotCompatible>true</IsAotCompatible>
+        <WarningsAsErrors>$(WarningsAsErrors);IL2026;IL2057;IL2067;IL2070;IL2072;IL2075;IL2087;IL2091;IL3050;IL3051</WarningsAsErrors>
     </PropertyGroup>
 
     <ItemGroup>

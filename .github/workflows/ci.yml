@@ -86,13 +86,21 @@ jobs:
           fi
           echo ">> No lock file names Microsoft.Testing.Extensions.Telemetry."
 
-      # The AppImage is only assembled at release time, so guard the ICU wiring here:
-      # without it the Linux build FailFasts at startup on a distro with no system libicu.
-      - name: Linux publish carries app-local ICU
+      # Native AOT links with clang and zlib; xvfb gives the start-up check a display.
+      - name: Native AOT toolchain
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang zlib1g-dev xvfb
+
+      # The AppImage is only assembled at release time, so guard the published app here. Without
+      # the ICU wiring the Linux build FailFasts at startup, on a distro with no system libicu and,
+      # under Native AOT, on every machine (issue #182) - the start-up check catches both.
+      - name: Linux Native AOT publish carries app-local ICU and starts
         shell: bash
         run: |
-          dotnet publish PCEdit.Desktop/PCEdit.Desktop.csproj -c Release -r linux-x64 --self-contained true --no-restore -o "$RUNNER_TEMP/icu-check"
-          deploy/verify-app-local-icu.sh "$RUNNER_TEMP/icu-check"
+          set -euo pipefail
+          dotnet publish PCEdit.Desktop/PCEdit.Desktop.csproj -c Release -r linux-x64 --self-contained true --no-restore -p:DebugType=None -p:DebugSymbols=false -o "$RUNNER_TEMP/aot"
+          deploy/verify-app-local-icu.sh "$RUNNER_TEMP/aot"
+          xvfb-run -a python3 tools/ci/smoke_start.py "$RUNNER_TEMP/aot/PCEdit"
+          du -sh "$RUNNER_TEMP/aot"
 
       # A hand-edit of a generated file, or a generator edit that was never re-run, both
       # show up here as a diff.
@@ -123,6 +131,7 @@ jobs:
   # Linux, and the Release workflow restores them in locked mode on Windows and macOS runners
   # too: a graph that resolved differently per OS would otherwise surface only mid-release.
   # The Linux-only checks (app-local ICU, generator drift, telemetry guard) stay in build-test.
+  # Each OS also packages the app and checks the Native AOT build starts (issue #182).
   test-cross-os:
     strategy:
       fail-fast: false
@@ -149,6 +158,37 @@ jobs:
 
       - name: Test — PCEdit.Desktop (headless UI)
         run: dotnet test PCEdit.Desktop.Tests/PCEdit.Desktop.Tests.csproj -c Release --no-restore
+
+      # The release packaging script itself, then a check that the Native AOT app it packaged
+      # starts and keeps running (issue #182): nothing else runs a Windows or macOS build before
+      # a release. osx-x64 is cross-compiled at release time and is not started here.
+      - name: Package and start — Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          deploy/build-windows.ps1
+          python tools/ci/smoke_start.py deploy/OUT/publish-win-x64/PCEdit.exe
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-ChildItem artifacts/*.zip | ForEach-Object { '{0}: {1:N1} MB' -f $_.Name, ($_.Length / 1MB) }
+
+      - name: Package and start — macOS
+        if: runner.os == 'macOS'
+        run: |
+          deploy/build-macos.sh osx-arm64
+          python3 tools/ci/smoke_start.py deploy/OUT/osx-arm64/PCEdit.app/Contents/MacOS/PCEdit
+          du -sh deploy/OUT/osx-arm64/PCEdit.app && ls -lh artifacts/*.zip
+
+      # Keep the package for a week, so a change can be tried by hand on an OS nobody here runs.
+      # Not a release: unsigned, built from whatever commit this run tested.
+      - name: Keep the package for testing
+        if: runner.os != 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          # A pull request's github.sha is GitHub's test merge with main, not the branch's commit.
+          name: PCEdit-${{ runner.os }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: artifacts/*.zip
+          retention-days: 7
+          if-no-files-found: error
 
   version-guard:
     runs-on: ubuntu-latest

@@ -112,7 +112,7 @@
                                  IsChecked="{Binding Filter, Converter={StaticResource EnumIs}, ConverterParameter=BuiltByYou, Mode=TwoWay}" />
                     <!-- Only on a save with something flagged; the VM drops this filter when there is nothing to show. -->
                     <RadioButton Classes="chip" GroupName="invFilter"
-                                 Content="{m:LocFormat Key=Inventories_FilterAttention, Path=AttentionCount}"
+                                 Content="{m:LocFormat Key=Inventories_FilterAttention, Arg={Binding AttentionCount}}"
                                  IsVisible="{Binding AttentionCount, Converter={StaticResource CountIsPositive}}"
                                  IsChecked="{Binding Filter, Converter={StaticResource EnumIs}, ConverterParameter=NeedsAttention, Mode=TwoWay}" />
                 </StackPanel>
@@ -167,7 +167,7 @@
                                              already-translated "Inventory #{0}" wording. -->
                                         <StackPanel Orientation="Horizontal" Spacing="8">
                                             <TextBlock Classes="caption" VerticalAlignment="Center"
-                                                       Text="{m:LocFormat Key=Inv_Fallback, Path=InventoryId}"
+                                                       Text="{m:LocFormat Key=Inv_Fallback, Arg={Binding InventoryId}}"
                                                        IsVisible="{Binding ShowInventoryIdCaption}" />
                                             <!-- Who placed it (issue #64), so players can find what they built.
                                                  Words, not colour alone; the help text explains the tag. -->
@@ -199,9 +199,9 @@
                                         <ToolTip.Tip>
                                             <Panel MaxWidth="320">
                                                 <TextBlock TextWrapping="Wrap" IsVisible="{Binding IsOverFull}"
-                                                           Text="{m:LocFormat Key=Inventories_FillOverFullHelp, Path=TotalItemCount, Path2=Size}" />
+                                                           Text="{m:LocFormat Key=Inventories_FillOverFullHelp, Arg={Binding TotalItemCount}, Arg2={Binding Size}}" />
                                                 <TextBlock TextWrapping="Wrap" IsVisible="{Binding IsNearLoadLimit}"
-                                                           Text="{m:LocFormat Key=Inventories_FillNearLoadLimitHelp, Path=TotalItemCount}" />
+                                                           Text="{m:LocFormat Key=Inventories_FillNearLoadLimitHelp, Arg={Binding TotalItemCount}}" />
                                             </Panel>
                                         </ToolTip.Tip>
                                         <StackPanel Orientation="Horizontal" Spacing="6">
@@ -212,15 +212,15 @@
                                                       IsVisible="{Binding IsNearLoadLimit}"
                                                       AutomationProperties.AccessibilityView="Raw" />
                                             <TextBlock Text="{Binding CapacityLabel}" FontSize="12" FontWeight="Bold"
-                                                       AutomationProperties.Name="{m:LocFormat Key=Inventories_CapacityA11y, Path=CapacityLabel}" />
+                                                       AutomationProperties.Name="{m:LocFormat Key=Inventories_CapacityA11y, Arg={Binding CapacityLabel}}" />
                                             <!-- The word is what a screen reader hears; HelpText carries the tooltip's
                                                  explanation, which a mouse-less user can't hover for. -->
                                             <TextBlock Text="{m:Loc Inventories_FillOverFull}" FontSize="12" FontWeight="Bold"
                                                        IsVisible="{Binding IsOverFull}"
-                                                       AutomationProperties.HelpText="{m:LocFormat Key=Inventories_FillOverFullHelp, Path=TotalItemCount, Path2=Size}" />
+                                                       AutomationProperties.HelpText="{m:LocFormat Key=Inventories_FillOverFullHelp, Arg={Binding TotalItemCount}, Arg2={Binding Size}}" />
                                             <TextBlock Text="{m:Loc Inventories_FillNearLoadLimit}" FontSize="12" FontWeight="Bold"
                                                        IsVisible="{Binding IsNearLoadLimit}"
-                                                       AutomationProperties.HelpText="{m:LocFormat Key=Inventories_FillNearLoadLimitHelp, Path=TotalItemCount}" />
+                                                       AutomationProperties.HelpText="{m:LocFormat Key=Inventories_FillNearLoadLimitHelp, Arg={Binding TotalItemCount}}" />
                                         </StackPanel>
                                     </Border>
                                 </Grid>
@@ -231,9 +231,9 @@
                                     <TextBlock Grid.Column="0" VerticalAlignment="Center" Classes="caption"
                                                Text="{Binding LogisticsSummary}" />
                                     <Button Grid.Column="1" Content="{m:Loc Inventories_EditLogistics}"
-                                            Command="{Binding DataContext.EditLogisticsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            Command="{Binding $parent[UserControl].((vm:InventoriesViewModel)DataContext).EditLogisticsCommand}"
                                             CommandParameter="{Binding}"
-                                            AutomationProperties.Name="{m:LocFormat Key=Inventories_EditLogisticsA11y, Path=Label}" />
+                                            AutomationProperties.Name="{m:LocFormat Key=Inventories_EditLogisticsA11y, Arg={Binding Label}}" />
                                 </Grid>
 
                                 <Border Classes="divider" />
@@ -247,7 +247,7 @@
                                            Text="{m:Loc Inventories_GroupedForSize}" />
 
                                 <TextBlock Classes="caption" IsVisible="{Binding IsNarrowed}"
-                                           Text="{m:LocFormat Key=Inventories_ShowingSome, Path=Items.Count, Path2=TotalItemCount}" />
+                                           Text="{m:LocFormat Key=Inventories_ShowingSome, Arg={Binding Items.Count}, Arg2={Binding TotalItemCount}}" />
 
                                 <!-- One row per stack, not per item (issue #64): a stacking-mod chest holds thousands of
                                      one item, and a row each froze the page for seconds. -->
@@ -265,22 +265,22 @@
                                                      hidden from screen readers here because the Move button's name carries them. -->
                                                 <TextBlock Grid.Column="2" VerticalAlignment="Center" Classes="caption"
                                                            IsVisible="{Binding IsSingle}"
-                                                           Text="{m:LocFormat Key=Inventories_ItemId, Path=FirstWorldObjectId}"
+                                                           Text="{m:LocFormat Key=Inventories_ItemId, Arg={Binding FirstWorldObjectId}}"
                                                            AutomationProperties.AccessibilityView="Raw" />
                                                 <TextBlock Grid.Column="2" VerticalAlignment="Center" FontWeight="Bold"
                                                            IsVisible="{Binding !IsSingle}"
-                                                           Text="{m:LocFormat Key=Inventories_StackCount, Path=Count}"
+                                                           Text="{m:LocFormat Key=Inventories_StackCount, Arg={Binding Count}}"
                                                            AutomationProperties.AccessibilityView="Raw" />
                                                 <Button Grid.Column="3" Content="{m:Loc Inventories_Move}"
                                                         IsVisible="{Binding IsSingle}"
-                                                        Command="{Binding DataContext.MoveStackCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        Command="{Binding $parent[UserControl].((vm:InventoriesViewModel)DataContext).MoveStackCommand}"
                                                         CommandParameter="{Binding}"
-                                                        AutomationProperties.Name="{m:LocFormat Key=Inventories_MoveA11y, Path=DisplayName, Path2=FirstWorldObjectId}" />
+                                                        AutomationProperties.Name="{m:LocFormat Key=Inventories_MoveA11y, Arg={Binding DisplayName}, Arg2={Binding FirstWorldObjectId}}" />
                                                 <Button Grid.Column="3" Content="{m:Loc Inventories_Move}"
                                                         IsVisible="{Binding !IsSingle}"
-                                                        Command="{Binding DataContext.MoveStackCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        Command="{Binding $parent[UserControl].((vm:InventoriesViewModel)DataContext).MoveStackCommand}"
                                                         CommandParameter="{Binding}"
-                                                        AutomationProperties.Name="{m:LocFormat Key=Inventories_MoveStackA11y, Path=DisplayName, Path2=Count}" />
+                                                        AutomationProperties.Name="{m:LocFormat Key=Inventories_MoveStackA11y, Arg={Binding DisplayName}, Arg2={Binding Count}}" />
                                             </Grid>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>

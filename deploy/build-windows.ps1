@@ -43,9 +43,14 @@ if ($LASTEXITCODE -ne 0) { throw "dotnet restore failed ($LASTEXITCODE)" }
 Write-Host ">> dotnet publish win-x64 (self-contained) $Version"
 dotnet publish $project --no-restore `
     -c Release -r win-x64 --self-contained true `
-    -p:Version=$Version -p:DebugType=None -p:DebugSymbols=false -p:PublishTrimmed=false `
+    -p:Version=$Version -p:DebugType=None -p:DebugSymbols=false `
     -o $publish
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed ($LASTEXITCODE)" }
+
+# Debug symbols are dropped from the publish (DropNativeSymbolsFromPublish in the csproj); one
+# here means that target stopped matching and the zip has grown by up to 105 MB again.
+$symbols = Get-ChildItem -Path $publish -Recurse -Filter *.pdb
+if ($symbols) { throw "Debug symbols in the publish output: $($symbols.Name -join ', ')" }
 
 New-Item -ItemType Directory -Force -Path $Artifacts | Out-Null
 $zip = Join-Path $Artifacts "PCEdit-$Version-win-x64.zip"

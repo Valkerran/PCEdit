@@ -99,7 +99,7 @@
                                         <Button Classes="link" Content="✕" Padding="2,0" MinWidth="0"
                                                 Command="{Binding #Root.DataContext.RemoveDemandGroupCommand}"
                                                 CommandParameter="{Binding}"
-                                                AutomationProperties.Name="{m:LocFormat Key=Logistics_RemoveA11y, Path=DisplayName}" />
+                                                AutomationProperties.Name="{m:LocFormat Key=Logistics_RemoveA11y, Arg={Binding DisplayName}}" />
                                     </StackPanel>
                                 </Border>
                             </DataTemplate>
@@ -153,7 +153,7 @@
                                         <Button Classes="link" Content="✕" Padding="2,0" MinWidth="0"
                                                 Command="{Binding #Root.DataContext.RemoveSupplyGroupCommand}"
                                                 CommandParameter="{Binding}"
-                                                AutomationProperties.Name="{m:LocFormat Key=Logistics_RemoveA11y, Path=DisplayName}" />
+                                                AutomationProperties.Name="{m:LocFormat Key=Logistics_RemoveA11y, Arg={Binding DisplayName}}" />
                                     </StackPanel>
                                 </Border>
                             </DataTemplate>

@@ -4,30 +4,26 @@ public sealed class JsonRecordSerializerTests
 {
     private readonly JsonRecordSerializer _serializer = new();
 
-    private sealed class SampleRecord
-    {
-        public required string RequiredValue { get; init; }
-
-        public string? OptionalValue { get; init; }
-    }
+    // The serializer reads only the save's own records (source-generated metadata, issue #182), so
+    // its general behaviour is shown on one of them: Inventory has required keys and optional ones.
+    private const string ValidInventory = """{"id":1,"woIds":"7","size":3,"demandGrps":"world"}""";
 
     [Fact]
     public void Deserialize_ValidJson_PopulatesObject()
     {
-        var result = _serializer.Deserialize<SampleRecord>(
-            """{"requiredValue":"hello","optionalValue":"world"}""", sectionIndex: 0);
+        var result = _serializer.Deserialize<Models.Inventory>(ValidInventory, sectionIndex: 0);
 
-        Assert.Equal("hello", result.RequiredValue);
-        Assert.Equal("world", result.OptionalValue);
+        Assert.Equal("7", result.WorldObjectIds);
+        Assert.Equal("world", result.DemandGroups);
     }
 
     [Fact]
     public void Deserialize_UsesCamelCaseNamingPolicy()
     {
-        // PascalCase keys don't match the camelCase policy, so RequiredValue stays unset -> JSON exception
-        // because the property is `required`.
+        // PascalCase keys don't match the camelCase policy, so the required Id stays unset -> JSON
+        // exception because the property is `required`.
         var exception = Assert.Throws<InvalidDataException>(() =>
-            _serializer.Deserialize<SampleRecord>("""{"RequiredValue":"hello"}""", sectionIndex: 4));
+            _serializer.Deserialize<Models.Inventory>("""{"Id":1,"woIds":"7","size":3}""", sectionIndex: 4));
 
         Assert.Contains("section 4", exception.Message);
     }
@@ -35,17 +31,16 @@ public sealed class JsonRecordSerializerTests
     [Fact]
     public void Deserialize_TrimsSurroundingWhitespace()
     {
-        var result = _serializer.Deserialize<SampleRecord>(
-            "  \r\n{\"requiredValue\":\"hello\"}\r\n  ", sectionIndex: 0);
+        var result = _serializer.Deserialize<Models.Inventory>("  \r\n" + ValidInventory + "\r\n  ", sectionIndex: 0);
 
-        Assert.Equal("hello", result.RequiredValue);
+        Assert.Equal("7", result.WorldObjectIds);
     }
 
     [Fact]
     public void Deserialize_NullLiteral_ThrowsInvalidDataException_MentioningSectionIndex()
     {
         var exception = Assert.Throws<InvalidDataException>(() =>
-            _serializer.Deserialize<SampleRecord>("null", sectionIndex: 7));
+            _serializer.Deserialize<Models.Inventory>("null", sectionIndex: 7));
 
         Assert.Contains("section 7", exception.Message);
         Assert.Contains("empty", exception.Message);
@@ -57,7 +52,7 @@ public sealed class JsonRecordSerializerTests
     public void Deserialize_Malformed_NamesTheSection(int section, int? record, string expected)
     {
         var exception = Assert.Throws<InvalidDataException>(() =>
-            _serializer.Deserialize<SampleRecord>("{not valid json", section, record));
+            _serializer.Deserialize<Models.Inventory>("{not valid json", section, record));
 
         Assert.Contains(expected, exception.Message);
     }
@@ -66,7 +61,7 @@ public sealed class JsonRecordSerializerTests
     public void Deserialize_UnknownSectionIndex_FallsBackToBareNumber()
     {
         var exception = Assert.Throws<InvalidDataException>(() =>
-            _serializer.Deserialize<SampleRecord>("{not valid json", sectionIndex: 42));
+            _serializer.Deserialize<Models.Inventory>("{not valid json", sectionIndex: 42));
 
         Assert.Contains("section 42 is not valid", exception.Message);
     }
@@ -75,7 +70,7 @@ public sealed class JsonRecordSerializerTests
     public void Deserialize_MalformedJson_ThrowsInvalidDataException_WrappingJsonException()
     {
         var exception = Assert.Throws<InvalidDataException>(() =>
-            _serializer.Deserialize<SampleRecord>("{not valid json", sectionIndex: 3));
+            _serializer.Deserialize<Models.Inventory>("{not valid json", sectionIndex: 3));
 
         Assert.Contains("section 3", exception.Message);
         Assert.Contains("is not valid", exception.Message);
@@ -85,20 +80,20 @@ public sealed class JsonRecordSerializerTests
     [Fact]
     public void Serialize_UsesCamelCaseNamingPolicy()
     {
-        var json = _serializer.Serialize(new SampleRecord { RequiredValue = "hello", OptionalValue = "world" });
+        var json = _serializer.Serialize(new Models.Inventory { Id = 1, WorldObjectIds = "7", Size = 3, Priority = 2 });
 
-        Assert.Contains("\"requiredValue\":\"hello\"", json);
-        Assert.Contains("\"optionalValue\":\"world\"", json);
-        Assert.DoesNotContain("RequiredValue", json);
+        Assert.Contains("\"id\":1", json);
+        Assert.Contains("\"priority\":2", json);
+        Assert.DoesNotContain("Priority", json);
     }
 
     [Fact]
     public void Serialize_OmitsNullProperties()
     {
-        var json = _serializer.Serialize(new SampleRecord { RequiredValue = "hello", OptionalValue = null });
+        var json = _serializer.Serialize(new Models.Inventory { Id = 1, WorldObjectIds = "7", Size = 3, DemandGroups = null });
 
-        Assert.Contains("\"requiredValue\":\"hello\"", json);
-        Assert.DoesNotContain("optionalValue", json);
+        Assert.Contains("\"woIds\":\"7\"", json);
+        Assert.DoesNotContain("demandGrps", json);
     }
 
     // A null in a key the game always writes used to load, then vanish on save (issue #76).

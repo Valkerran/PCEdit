@@ -22,11 +22,11 @@
                 <TextBlock Text="{m:Loc SelectInv_Quantity}" VerticalAlignment="Center" />
                 <NumericUpDown Value="{Binding Quantity, Mode=TwoWay}" Minimum="1" Maximum="{Binding MaxQuantity}"
                                Increment="1" FormatString="0" ParsingNumberStyle="Integer" MinWidth="140"
-                               AutomationProperties.Name="{m:LocFormat Key=SelectInv_QuantityA11y, Path=MaxQuantity}" />
+                               AutomationProperties.Name="{m:LocFormat Key=SelectInv_QuantityA11y, Arg={Binding MaxQuantity}}" />
                 <TextBlock Text="{Binding MaxQuantity, StringFormat='/ {0}'}" VerticalAlignment="Center" Classes="caption"
                            AutomationProperties.AccessibilityView="Raw" />
                 <Button Content="{m:Loc SelectInv_All}" Command="{Binding AllCommand}"
-                        AutomationProperties.Name="{m:LocFormat Key=SelectInv_AllA11y, Path=MaxQuantity}" />
+                        AutomationProperties.Name="{m:LocFormat Key=SelectInv_AllA11y, Arg={Binding MaxQuantity}}" />
             </StackPanel>
         </StackPanel>
 
@@ -61,7 +61,7 @@
                                         <!-- The inventory id (issue #3), as on the Inventories page:
                                              destinations with the same name are otherwise identical. -->
                                         <TextBlock Classes="caption"
-                                                   Text="{m:LocFormat Key=Inv_Fallback, Path=InventoryId}"
+                                                   Text="{m:LocFormat Key=Inv_Fallback, Arg={Binding InventoryId}}"
                                                    IsVisible="{Binding ShowInventoryIdCaption}" />
                                     </StackPanel>
                                     <TextBlock Grid.Column="1" Text="{Binding CapacityLabel}" Classes="caption"

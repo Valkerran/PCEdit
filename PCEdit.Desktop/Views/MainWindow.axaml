@@ -40,7 +40,8 @@
                     <Border Classes="divider" Margin="0,6" />
 
                     <TextBlock FontSize="12" TextTrimming="CharacterEllipsis"
-                               Text="{m:LocFormat Key=Shell_File, Path=Workspace.FilePath, FallbackKey=Shell_NoFileLoaded}" />
+                               x:Name="FileFooter"
+                               Text="{m:LocFormat Key=Shell_File, Arg={Binding Workspace.FilePath}, FallbackKey=Shell_NoFileLoaded}" />
                 </StackPanel>
 
                 <!-- Nav list -->

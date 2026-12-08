@@ -45,7 +45,7 @@ dotnet restore "$REPO_ROOT/PCEdit.Desktop/PCEdit.Desktop.csproj"
 echo ">> dotnet publish $RID (self-contained) $VERSION"
 dotnet publish "$REPO_ROOT/PCEdit.Desktop/PCEdit.Desktop.csproj" --no-restore \
     -c Release -r "$RID" --self-contained true \
-    -p:Version="$VERSION" -p:DebugType=None -p:DebugSymbols=false -p:PublishTrimmed=false \
+    -p:Version="$VERSION" -p:DebugType=None -p:DebugSymbols=false \
     -o "$PUBLISH"
 
 cp -R "$PUBLISH"/. "$APP/Contents/MacOS/"
