@@ -4,6 +4,21 @@ What changed in each release of PCEdit. Downloads for every version are on the
 [Releases page](https://github.com/Valkerran/PCEdit/releases); the newest is on the
 [latest release](https://github.com/Valkerran/PCEdit/releases/latest) page.
 
+## v1.9.0
+
+- **PCEdit opens about ten times faster.** The app is now built as one native program instead of
+  a bundled .NET runtime that compiles PCEdit's code as it starts: on Linux the main window
+  appears in about a tenth of a second instead of almost one second, and it uses roughly 40% less
+  memory. ([#182](https://github.com/Valkerran/PCEdit/issues/182))
+
+- **Smaller downloads on every platform.** The Linux build is half the size it was (78 MB
+  unpacked instead of 147 MB, 33 MB compressed instead of 63 MB). The Windows zip no longer
+  carries 105 MB of debugging files nobody needs, and Windows and macOS shrink with the native
+  build too.
+
+Nothing else changes: the same pages, the same languages, and saves written byte for byte as
+before. No new requirements - nothing to install, on Linux, Windows or macOS.
+
 ## v1.8.10
 
 - **Readable names for items new in game 2.104.** The purification booster rocket, which a
