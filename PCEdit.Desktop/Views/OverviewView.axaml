@@ -189,7 +189,7 @@
 
                                         <Button Classes="accent" HorizontalAlignment="Left"
                                                 Content="{m:Loc Terraform_Apply}" Command="{Binding ApplyCommand}"
-                                                AutomationProperties.Name="{m:LocFormat Key=Terraform_ApplyA11y, Path=PlanetId}" />
+                                                AutomationProperties.Name="{m:LocFormat Key=Terraform_ApplyA11y, Arg={Binding PlanetId}}" />
                                         <TextBlock Text="{Binding StatusMessage}"
                                                    IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmpty}}"
                                                    Classes="status"

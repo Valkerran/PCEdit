@@ -12,7 +12,10 @@
 
         <!-- Version comes from <VersionPrefix> in the repo-root Directory.Build.props.
              The packaging scripts / Release workflow override it with -p:Version=<tag>. -->
-        <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+        <!-- Compiled bindings: the XAML compiler resolves every {Binding} against its x:DataType at
+             build time, so a wrong path fails the build instead of showing empty text, and no
+             binding needs reflection - which Native AOT cannot rely on (issue #182). -->
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
         <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
         <RuntimeIdentifiers>linux-x64;win-x64;osx-x64;osx-arm64</RuntimeIdentifiers>
         <!-- All 15 UI-language satellites of PCEdit.App.Core must ship. -->

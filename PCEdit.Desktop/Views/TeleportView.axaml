@@ -109,7 +109,7 @@
                                             Content="{m:Loc Teleport_UsePosition}"
                                             Command="{Binding #Root.DataContext.ApplyLandmarkCommand}"
                                             CommandParameter="{Binding}"
-                                            AutomationProperties.Name="{m:LocFormat Key=Teleport_UsePositionA11y, Path=Label}" />
+                                            AutomationProperties.Name="{m:LocFormat Key=Teleport_UsePositionA11y, Arg={Binding Label}}" />
                                 </Grid>
                             </Border>
                         </DataTemplate>

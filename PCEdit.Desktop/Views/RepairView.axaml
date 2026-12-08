@@ -59,15 +59,15 @@
                         <DataTemplate x:DataType="vm:RepairTypeChoice">
                             <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6" Margin="0,2,8,2">
                                 <CheckBox Grid.Column="0" IsChecked="{Binding IsChecked, Mode=TwoWay}" Content="{Binding Label}"
-                                          AutomationProperties.Name="{m:LocFormat Key=Repair_TypeChoiceA11y, Path=DisplayName}" />
+                                          AutomationProperties.Name="{m:LocFormat Key=Repair_TypeChoiceA11y, Arg={Binding DisplayName}}" />
                                 <Button Grid.Column="1" Content="{m:Loc Repair_MoveUp}"
-                                        Command="{Binding DataContext.MoveUpCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        Command="{Binding $parent[UserControl].((vm:RepairViewModel)DataContext).MoveUpCommand}"
                                         CommandParameter="{Binding}"
-                                        AutomationProperties.Name="{m:LocFormat Key=Repair_MoveUpA11y, Path=DisplayName}" />
+                                        AutomationProperties.Name="{m:LocFormat Key=Repair_MoveUpA11y, Arg={Binding DisplayName}}" />
                                 <Button Grid.Column="2" Content="{m:Loc Repair_MoveDown}"
-                                        Command="{Binding DataContext.MoveDownCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        Command="{Binding $parent[UserControl].((vm:RepairViewModel)DataContext).MoveDownCommand}"
                                         CommandParameter="{Binding}"
-                                        AutomationProperties.Name="{m:LocFormat Key=Repair_MoveDownA11y, Path=DisplayName}" />
+                                        AutomationProperties.Name="{m:LocFormat Key=Repair_MoveDownA11y, Arg={Binding DisplayName}}" />
                             </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>

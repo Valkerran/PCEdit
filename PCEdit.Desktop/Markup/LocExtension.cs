@@ -21,15 +21,15 @@ public sealed class LocExtension : MarkupExtension
     public string Key { get; set; } = string.Empty;
 
     // Bind to Current (a plain property that changes on SetCulture) rather than the string indexer:
-    // Avalonia's reflection binding does not re-read an indexer path on an "Item[]" notification, so
-    // a direct [Key] binding would never refresh when the language changes.
-    public override object ProvideValue(IServiceProvider serviceProvider) => new Binding
-    {
-        Path = nameof(ILocalizer.Current),
-        Source = Loc.Instance,
-        Mode = BindingMode.OneWay,
-        Converter = new LocConverter(Key),
-    };
+    // a binding does not re-read an indexer path on an "Item[]" notification, so a direct [Key]
+    // binding would never refresh when the language changes. A compiled binding, not a reflection
+    // one, so the text still appears under Native AOT (issue #182).
+    public override object ProvideValue(IServiceProvider serviceProvider) =>
+        CompiledBinding.Create<ILocalizer, CultureInfo>(
+            localizer => localizer.Current,
+            source: Loc.Instance,
+            converter: new LocConverter(Key),
+            mode: BindingMode.OneWay);
 }
 
 internal sealed class LocConverter(string key) : IValueConverter
@@ -42,17 +42,18 @@ internal sealed class LocConverter(string key) : IValueConverter
 }
 
 /// <summary>
-/// <c>{m:LocFormat Key=Some_Key, Path=SomeProperty}</c> — formats the translated string for
-/// <c>Key</c> with one argument bound from <c>Path</c>, plus an optional second from <c>Path2</c>
-/// (<c>{1}</c>). <c>FallbackKey</c> supplies the text when the first argument is null/empty.
+/// <c>{m:LocFormat Key=Some_Key, Arg={Binding SomeProperty}}</c> — formats the translated string
+/// for <c>Key</c> with one bound argument, plus an optional second from <c>Arg2</c> (<c>{1}</c>).
+/// <c>FallbackKey</c> supplies the text when the first argument is null/empty. The arguments are
+/// ordinary <c>{Binding}</c>s, so the XAML compiler checks them against the page's x:DataType.
 /// </summary>
 public sealed class LocFormatExtension : MarkupExtension
 {
     public string Key { get; set; } = string.Empty;
 
-    public string Path { get; set; } = string.Empty;
+    public BindingBase? Arg { get; set; }
 
-    public string? Path2 { get; set; }
+    public BindingBase? Arg2 { get; set; }
 
     public string? FallbackKey { get; set; }
 
@@ -63,11 +64,16 @@ public sealed class LocFormatExtension : MarkupExtension
             Mode = BindingMode.OneWay,
             Converter = new LocFormatConverter(Key, FallbackKey),
         };
-        multi.Bindings.Add(new Binding("Current") { Source = Loc.Instance });
-        multi.Bindings.Add(new Binding(Path));
-        if (!string.IsNullOrEmpty(Path2))
+        multi.Bindings.Add(CompiledBinding.Create<ILocalizer, CultureInfo>(
+            localizer => localizer.Current, source: Loc.Instance));
+        if (Arg is not null)
         {
-            multi.Bindings.Add(new Binding(Path2));
+            multi.Bindings.Add(Arg);
+        }
+
+        if (Arg2 is not null)
+        {
+            multi.Bindings.Add(Arg2);
         }
 
         return multi;

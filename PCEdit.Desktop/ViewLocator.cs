@@ -1,7 +1,8 @@
-using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
+using PCEdit.App.Core.ViewModels;
+using PCEdit.Desktop.Views;
 
 namespace PCEdit.Desktop;
 
@@ -16,8 +17,6 @@ namespace PCEdit.Desktop;
 /// </remarks>
 public sealed class ViewLocator : IDataTemplate
 {
-    private static readonly Dictionary<Type, Type?> ViewTypeByViewModel = new();
-
     private readonly ConditionalWeakTable<object, Control> _viewCache = new();
 
     public Control Build(object? data) =>
@@ -25,23 +24,22 @@ public sealed class ViewLocator : IDataTemplate
             ? new TextBlock { Text = "null view model" }
             : _viewCache.GetValue(data, static key => CreateView(key));
 
-    private static Control CreateView(object data)
+    // An explicit map rather than a type looked up by name: Native AOT keeps no type it cannot see
+    // used, so Type.GetType("...View") finds nothing there (issue #182). A page added without a
+    // line here fails TheViewLocator_BuildsTheRealViewForEveryPage.
+    private static Control CreateView(object data) => data switch
     {
-        var viewModelType = data.GetType();
-
-        if (!ViewTypeByViewModel.TryGetValue(viewModelType, out var viewType))
-        {
-            var viewName = viewModelType.FullName!
-                .Replace("PCEdit.App.Core.ViewModels.", "PCEdit.Desktop.Views.", StringComparison.Ordinal)
-                .Replace("ViewModel", "View", StringComparison.Ordinal);
-            viewType = Type.GetType(viewName);
-            ViewTypeByViewModel[viewModelType] = viewType;
-        }
-
-        return viewType is not null
-            ? (Control)Activator.CreateInstance(viewType)!
-            : new TextBlock { Text = $"View not found for {viewModelType.Name}" };
-    }
+        AboutViewModel => new AboutView(),
+        InventoriesViewModel => new InventoriesView(),
+        LogisticsEditorViewModel => new LogisticsEditorView(),
+        OpenFileViewModel => new OpenFileView(),
+        OverviewViewModel => new OverviewView(),
+        RepairViewModel => new RepairView(),
+        SelectInventoryViewModel => new SelectInventoryView(),
+        TeleportViewModel => new TeleportView(),
+        TerraTokensViewModel => new TerraTokensView(),
+        _ => new TextBlock { Text = $"View not found for {data.GetType().Name}" }
+    };
 
     public bool Match(object? data) =>
         data?.GetType().Namespace == "PCEdit.App.Core.ViewModels";
