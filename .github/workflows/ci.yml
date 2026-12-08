@@ -184,7 +184,8 @@ jobs:
         if: runner.os != 'Linux'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: PCEdit-${{ runner.os }}-${{ github.sha }}
+          # A pull request's github.sha is GitHub's test merge with main, not the branch's commit.
+          name: PCEdit-${{ runner.os }}-${{ github.event.pull_request.head.sha || github.sha }}
           path: artifacts/*.zip
           retention-days: 7
           if-no-files-found: error
