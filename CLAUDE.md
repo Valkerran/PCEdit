@@ -187,7 +187,7 @@ Three more real fixtures cover **game versions 2.102 and 2.103**, all byte-exact
 
 | Fixture | Game | Platform | BOM | Shape |
 |---|---|---|---|---|
-| `Standard-2.json` | 2.008 | Steam | yes | single planet (Prime), the backward-compat regression |
+| `Standard-2.json` | 2.103 | Steam | yes | single planet (Prime); replaced its 2.008 original in Sep 2026, so `mini-save.json` is now the only 2.008 fixture |
 | `mini-save.json` | 2.008 | hand-authored | yes | the rare object shapes + an unknown key |
 | `Humble-2.102.json` | 2.102 | Steam | yes | single planet (Humble) |
 | `Humble-2.103.json` | 2.103 | Steam | yes | the same Humble world, re-saved by 2.103 |
@@ -208,6 +208,8 @@ ignores nulls when writing, so a pre-2.102 save that never carried the key does 
 `"logisticsPaused":false` on save and keeps round-tripping byte-for-byte. Apply the same rule to
 any future version-added field. 2.103 changed nothing: the same Humble world saved by 2.102 and by
 2.103 has identical keys in every section (Steam only; no 2.103 Game Pass save has been checked).
+2.104 changed nothing either: a Steam 2.104 Prime save has the same keys as `Standard-2.json`
+(2.103) and round-trips byte-identical; it added one content id, `SpaceMultiplierPurification`.
 `tools/save-diff/diff_saves.py` produces this comparison for a new game build (see `tools/save-diff/README.md`); `tools/item-catalog/report_missing.py` then lists the
 content ids the app's catalogs do not cover yet.
 
