@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.Collections.Frozen;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -19,7 +21,7 @@ public sealed class JsonRecordSerializer : IJsonRecordSerializer
         // A key written twice is malformed input, not a case for "last one wins": the save would
         // lose the first value on the next write (issue #126).
         AllowDuplicateProperties = false,
-        TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { RejectNullValues } },
+        TypeInfoResolver = SaveFileJsonContext.Default,
         Converters = { new GameNumberConverter() }
     };
 
@@ -29,7 +31,14 @@ public sealed class JsonRecordSerializer : IJsonRecordSerializer
         var where = recordIndex is null ? section : $"{section}, record {recordIndex + 1}";
         try
         {
-            return JsonSerializer.Deserialize<T>(content.Trim(), Options)
+            var json = content.Trim();
+            var typeInfo = TypeInfo<T>();
+            if (FirstNullInANullableKey(json, typeInfo) is { } key)
+            {
+                throw new JsonException($"The key \"{key}\" is null.");
+            }
+
+            return JsonSerializer.Deserialize(json, typeInfo)
                 ?? throw new InvalidDataException($"Save-file {where} is empty.");
         }
         catch (JsonException exception)
@@ -58,31 +67,62 @@ public sealed class JsonRecordSerializer : IJsonRecordSerializer
 
     public string Serialize<T>(T value)
     {
-        return JsonSerializer.Serialize(value, Options);
+        return JsonSerializer.Serialize(value, TypeInfo<T>());
     }
+
+    private static JsonTypeInfo<T> TypeInfo<T>() => (JsonTypeInfo<T>)Options.GetTypeInfo(typeof(T));
 
     // System.Text.Json treats a null in a nullable property like an absent key, and
     // WhenWritingNull then leaves the key out: the save loses it (issue #125). Refuse it on the
-    // way in. Extension data is left alone, so an unknown key holding null is still preserved.
-    private static void RejectNullValues(JsonTypeInfo typeInfo)
+    // way in. Only keys a model names are checked, so an unknown key holding null is still
+    // preserved; a null in a non-nullable key is left to RespectNullableAnnotations (issue #76).
+    // The records are flat, so their top-level keys are all there is to check. This reads the
+    // record before deserializing it, not in a setter: generated metadata fills init-only
+    // properties through the constructor, where there is no setter to intercept (issue #182).
+    private static string? FirstNullInANullableKey(string json, JsonTypeInfo typeInfo)
     {
         if (typeInfo.Kind != JsonTypeInfoKind.Object)
         {
-            return;
+            return null;
         }
 
-        foreach (var property in typeInfo.Properties)
+        var keys = NullableKeysByType.GetOrAdd(typeInfo.Type, _ => NullableKeys(typeInfo));
+        try
         {
-            if (property.IsExtensionData || property.Set is not { } set)
+            var reader = new Utf8JsonReader(Encoding.UTF8.GetBytes(json));
+            if (!reader.Read() || reader.TokenType != JsonTokenType.StartObject)
             {
-                continue;
+                return null;
             }
 
-            var key = property.Name;
-            property.Set = (target, value) => set(
-                target, value ?? throw new JsonException($"The key \"{key}\" is null."));
+            while (reader.Read() && reader.TokenType == JsonTokenType.PropertyName)
+            {
+                var key = reader.GetString()!;
+                reader.Read();
+                if (reader.TokenType == JsonTokenType.Null && keys.Contains(key))
+                {
+                    return key;
+                }
+
+                reader.Skip();
+            }
         }
+        catch (JsonException)
+        {
+            // Malformed JSON: the deserializer reports it, with its own message.
+        }
+
+        return null;
     }
+
+    private static readonly ConcurrentDictionary<Type, FrozenSet<string>> NullableKeysByType = new();
+
+    private static FrozenSet<string> NullableKeys(JsonTypeInfo typeInfo) =>
+        typeInfo.Properties
+            .Where(property => !property.IsExtensionData && property.IsSetNullable
+                && (property.Set is not null || property.AssociatedParameter is not null))
+            .Select(property => property.Name)
+            .ToFrozenSet(StringComparer.Ordinal);
 
     /// <summary>Reads a <see cref="GameNumber"/> keeping its exact text, and writes that text back
     /// untouched; a number set in code is formatted by <see cref="GameNumber.ToString"/>.</summary>

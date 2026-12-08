@@ -1,4 +1,6 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using PCEdit.App.Core.Localization;
 using PCEdit.App.Core.Models;
 using PCEdit.SaveFileHandler;
@@ -9,9 +11,17 @@ namespace PCEdit.App.Core.Services;
 /// File-backed persistence for the UI language, disclaimer acknowledgement and how the Inventories
 /// page shows identical items. The UI head says where the file lives.
 /// </summary>
-public sealed class JsonSettingsStore : ILanguageStore, IDisclaimerGate, IInventoryDisplayStore
+public sealed partial class JsonSettingsStore : ILanguageStore, IDisclaimerGate, IInventoryDisplayStore
 {
-    private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
+    // Writes are indented and reads use the defaults, exactly as before source generation: the
+    // file is shared with every earlier PCEdit, and key matching stays case-sensitive (issue #182).
+    private static readonly JsonTypeInfo<Settings> WriteInfo =
+        (JsonTypeInfo<Settings>)new JsonSerializerOptions { WriteIndented = true, TypeInfoResolver = SettingsJsonContext.Default }
+            .GetTypeInfo(typeof(Settings));
+
+    private static readonly JsonTypeInfo<Settings> ReadInfo =
+        (JsonTypeInfo<Settings>)new JsonSerializerOptions { TypeInfoResolver = SettingsJsonContext.Default }
+            .GetTypeInfo(typeof(Settings));
 
     private readonly object _gate = new();
     private readonly string _path;
@@ -62,7 +72,7 @@ public sealed class JsonSettingsStore : ILanguageStore, IDisclaimerGate, IInvent
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
-                AtomicFile.WriteAllBytes(_path, JsonSerializer.SerializeToUtf8Bytes(_settings, JsonOptions));
+                AtomicFile.WriteAllBytes(_path, JsonSerializer.SerializeToUtf8Bytes(_settings, WriteInfo));
             }
             catch (Exception ex)
             {
@@ -86,7 +96,7 @@ public sealed class JsonSettingsStore : ILanguageStore, IDisclaimerGate, IInvent
         try
         {
             return File.Exists(_path)
-                ? JsonSerializer.Deserialize<Settings>(File.ReadAllText(_path)) ?? fallback
+                ? JsonSerializer.Deserialize(File.ReadAllText(_path), ReadInfo) ?? fallback
                 : fallback;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
@@ -94,6 +104,10 @@ public sealed class JsonSettingsStore : ILanguageStore, IDisclaimerGate, IInvent
             return fallback;
         }
     }
+
+    // Generated at build time: Native AOT has no reflection-based serializer (issue #182).
+    [JsonSerializable(typeof(Settings))]
+    private sealed partial class SettingsJsonContext : JsonSerializerContext;
 
     private sealed record Settings
     {

@@ -101,4 +101,42 @@ public sealed class JsonSettingsStoreTests : IDisposable
 
         Assert.Equal(0, failures);
     }
+
+    // The file format is a contract with every earlier version of PCEdit, which reads and writes
+    // the same file: these pin it exactly as v1.8.10 wrote and read it (issue #182).
+    [Fact]
+    public void TheFileWritten_IsExactlyWhatEarlierVersionsWrote()
+    {
+        new JsonSettingsStore(SettingsPath).SaveCulture("fr");
+
+        var nl = Environment.NewLine;
+        Assert.Equal(
+            "{" + nl + "  \"UiCulture\": \"fr\"," + nl + "  \"DisclaimerAckVersion\": 0," + nl + "  \"StackingMode\": null" + nl + "}",
+            File.ReadAllText(SettingsPath));
+    }
+
+    [Fact]
+    public void AnEarlierVersionsFile_WithABomAndAnUnknownKey_IsRead()
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!);
+        File.WriteAllText(
+            SettingsPath,
+            "{\n  \"UiCulture\": \"de\",\n  \"DisclaimerAckVersion\": 99,\n  \"StackingMode\": \"Always\",\n  \"Later\": [1]\n}",
+            new System.Text.UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
+
+        var store = new JsonSettingsStore(SettingsPath);
+
+        Assert.Equal("de", store.GetSavedCulture());
+        Assert.True(store.HasAcknowledged);
+        Assert.Equal(StackingMode.Always, store.GetStackingMode());
+    }
+
+    [Fact]
+    public void KeyNames_AreMatchedCaseSensitively_AsBefore()
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!);
+        File.WriteAllText(SettingsPath, "{\"uiCulture\": \"de\"}");
+
+        Assert.Null(new JsonSettingsStore(SettingsPath).GetSavedCulture());
+    }
 }

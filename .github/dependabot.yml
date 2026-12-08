@@ -50,6 +50,18 @@ updates:
       # Remove this ignore when upgrading the runner and xUnit together.
       - dependency-name: xunit.v3*
 
+  # global.json pins the SDK exactly: its version decides the ILLink / ILCompiler packages the
+  # lock files record (Native AOT, #182), so a floating SDK broke locked restore on every new
+  # patch. This proposes the bump instead; run `dotnet restore PCEdit.slnx` on the PR and commit
+  # the updated lock files, as for a NuGet PR that missed one.
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:

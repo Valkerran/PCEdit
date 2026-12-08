@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using PCEdit.App.Core.Models;
 
 namespace PCEdit.App.Core.Services;
@@ -9,13 +10,14 @@ namespace PCEdit.App.Core.Services;
 /// dataset. The file is read once at construction (it is a few KB) and held in
 /// memory. Regenerate the JSON with <c>tools/item-catalog/gen_catalog.py</c>.
 /// </summary>
-public sealed class ItemCatalog : IItemCatalog
+public sealed partial class ItemCatalog : IItemCatalog
 {
     private const string ResourceSuffix = "Data.ItemCatalog.json";
 
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
-        PropertyNameCaseInsensitive = true
+        PropertyNameCaseInsensitive = true,
+        TypeInfoResolver = CatalogJsonContext.Default
     };
 
     private readonly IReadOnlyDictionary<string, ItemEntry> _items;
@@ -33,7 +35,7 @@ public sealed class ItemCatalog : IItemCatalog
     {
         ArgumentNullException.ThrowIfNull(json);
 
-        var document = JsonSerializer.Deserialize<CatalogDocument>(json, SerializerOptions)
+        var document = JsonSerializer.Deserialize(json, (JsonTypeInfo<CatalogDocument>)SerializerOptions.GetTypeInfo(typeof(CatalogDocument)))
             ?? throw new InvalidDataException("The item catalog stream is empty or invalid.");
 
         _categories = document.Categories;
@@ -104,51 +106,57 @@ public sealed class ItemCatalog : IItemCatalog
                 $"Embedded item catalog resource '{resourceName}' could not be opened.");
     }
 
+    // Generated at build time: Native AOT has no reflection-based serializer (issue #182).
+    [JsonSerializable(typeof(CatalogDocument))]
+    private sealed partial class CatalogJsonContext : JsonSerializerContext;
+
+    // Settable, not init: generated metadata fills init properties through the constructor and
+    // would pass null for a key the file leaves out, losing the defaults declared here.
     private sealed class CatalogDocument
     {
         [JsonPropertyName("fallbackCategory")]
-        public string FallbackCategory { get; init; } = "misc";
+        public string FallbackCategory { get; set; } = "misc";
 
         [JsonPropertyName("categories")]
-        public Dictionary<string, CategoryEntry> Categories { get; init; } = new();
+        public Dictionary<string, CategoryEntry> Categories { get; set; } = new();
 
         [JsonPropertyName("items")]
-        public Dictionary<string, ItemEntry> Items { get; init; } = new();
+        public Dictionary<string, ItemEntry> Items { get; set; } = new();
     }
 
     private sealed class CategoryEntry
     {
         [JsonPropertyName("displayName")]
-        public string DisplayName { get; init; } = string.Empty;
+        public string DisplayName { get; set; } = string.Empty;
 
         [JsonPropertyName("icon")]
-        public string Icon { get; init; } = string.Empty;
+        public string Icon { get; set; } = string.Empty;
     }
 
     private sealed class ItemEntry
     {
         [JsonPropertyName("displayName")]
-        public string DisplayName { get; init; } = string.Empty;
+        public string DisplayName { get; set; } = string.Empty;
 
         [JsonPropertyName("category")]
-        public string Category { get; init; } = string.Empty;
+        public string Category { get; set; } = string.Empty;
 
         [JsonPropertyName("icon")]
-        public string? Icon { get; init; }
+        public string? Icon { get; set; }
 
         [JsonPropertyName("canDemand")]
-        public bool CanDemand { get; init; }
+        public bool CanDemand { get; set; }
 
         [JsonPropertyName("canSupply")]
-        public bool CanSupply { get; init; }
+        public bool CanSupply { get; set; }
 
         [JsonPropertyName("deprecated")]
-        public bool Deprecated { get; init; }
+        public bool Deprecated { get; set; }
 
         [JsonPropertyName("addedIn")]
-        public string? AddedIn { get; init; }
+        public string? AddedIn { get; set; }
 
         [JsonPropertyName("deprecatedIn")]
-        public string? DeprecatedIn { get; init; }
+        public string? DeprecatedIn { get; set; }
     }
 }

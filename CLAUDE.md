@@ -115,7 +115,10 @@ deploy/build-windows.ps1          # Windows win-x64 zip
 deploy/build-macos.sh osx-arm64   # macOS .app zip   (osx-x64 | osx-arm64)
 ```
 
-`dotnet build PCEdit.slnx` builds everything. `global.json` pins the SDK feature band (`10.0.4xx`).
+`dotnet build PCEdit.slnx` builds everything. `global.json` pins the SDK **exactly** (`rollForward: disable`):
+the SDK version decides the `Microsoft.NET.ILLink.Tasks` / ILCompiler packages the lock files record
+(Native AOT, #182), so a floating SDK broke locked restore on every new patch. Dependabot proposes SDK
+bumps; run `dotnet restore PCEdit.slnx` on that PR and commit the updated lock files.
 
 **NuGet lock files**: every project commits a `packages.lock.json`, and restore is locked
 wherever `CI=true` (`Directory.Build.props`), so CI fails with `NU1004` if the graph drifts.
@@ -234,6 +237,7 @@ stays mutable after construction even though the property is `init`-only, so edi
 planet/player/inventory just replaces that element in the existing list
 (`SaveFileWorkspace.ReplaceTerraformation`/`ReplacePlayer`/`ReplaceInventory`, matched by
 `PlanetId`/`Id`/`Id` respectively) — no root rebuild needed there.
+- **JSON metadata is source-generated** (Native AOT has no reflection serializer, #182): `SaveFileJsonContext` lists every record type, so a new save model needs a `[JsonSerializable]` line there. Generated code fills `init` properties through the constructor, which has two consequences: `ExtensionData` is `{ get; set; }` (an `init` one cannot bind), and an `init` property's declared default is lost when its key is missing (the item catalog's private DTOs are settable for that reason). The #125 null rule is a scan of the record's top-level keys before deserializing, not a setter wrapper, because those properties have no setter to wrap. The three test projects run with `JsonSerializerIsReflectionEnabledByDefault=false`, and both libraries are `IsAotCompatible` with the trim/AOT analyzer warnings as errors.
 - Record value-equality now includes the `ExtensionData` dictionary, which compares by reference —
   so two models parsed from identical bytes are not `==`. Nothing in the codebase compares models;
   don't start.
