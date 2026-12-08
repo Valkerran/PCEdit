@@ -23,6 +23,9 @@
              built-in COM, PCEdit has no COM code, and Avalonia brings its own COM layer.) -->
         <PublishAot>true</PublishAot>
         <StripSymbols>true</StripSymbols>
+        <!-- The stripped symbols (PCEdit.dbg / .pdb / .dSYM, 67 MB on Linux) stay in obj/, so a
+             publish without DebugType=None does not ship them either. -->
+        <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
         <RuntimeIdentifiers>linux-x64;win-x64;osx-x64;osx-arm64</RuntimeIdentifiers>
         <!-- All 15 UI-language satellites of PCEdit.App.Core must ship. -->
         <SatelliteResourceLanguages>en;en-GB;fr;de;es-ES;zh-Hans;ru;pl;pt-PT;ko;ja;pt-BR;it;zh-Hant;tr</SatelliteResourceLanguages>

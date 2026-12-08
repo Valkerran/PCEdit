@@ -168,12 +168,14 @@ jobs:
         run: |
           deploy/build-windows.ps1
           python tools/ci/smoke_start.py deploy/OUT/publish-win-x64/PCEdit.exe
+          Get-ChildItem artifacts/*.zip | ForEach-Object { '{0}: {1:N1} MB' -f $_.Name, ($_.Length / 1MB) }
 
       - name: Package and start — macOS
         if: runner.os == 'macOS'
         run: |
           deploy/build-macos.sh osx-arm64
           python3 tools/ci/smoke_start.py deploy/OUT/osx-arm64/PCEdit.app/Contents/MacOS/PCEdit
+          du -sh deploy/OUT/osx-arm64/PCEdit.app && ls -lh artifacts/*.zip
 
   version-guard:
     runs-on: ubuntu-latest
