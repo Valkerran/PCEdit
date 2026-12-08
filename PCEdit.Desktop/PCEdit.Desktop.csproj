@@ -103,6 +103,18 @@
         <ProjectReference Include="..\PCEdit.App.Core\PCEdit.App.Core.csproj" />
     </ItemGroup>
 
+    <!--
+        SkiaSharp and HarfBuzzSharp ship native .pdb files as runtime assets of their Windows
+        packages. DebugType=None only covers PCEdit's own symbols, so these were copied into the
+        win-x64 publish: 105 MB of its 217 MB, and 27 MB of the 77 MB zip. Nobody running the app
+        needs them.
+    -->
+    <Target Name="DropNativeSymbolsFromPublish" AfterTargets="ComputeResolvedFilesToPublishList">
+        <ItemGroup>
+            <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+        </ItemGroup>
+    </Target>
+
     <!-- The headless UI tests reach App.BuildServices and AppPaths.RootOverride. -->
     <ItemGroup>
         <InternalsVisibleTo Include="PCEdit.Desktop.Tests" />
