@@ -120,10 +120,12 @@
   <data name="Terraform_Insects" xml:space="preserve"><value>Böcekler</value></data>
   <data name="Terraform_Animals" xml:space="preserve"><value>Hayvanlar</value></data>
   <data name="Terraform_Purification" xml:space="preserve"><value>Arıtma</value></data>
+  <data name="Terraform_MagneticStabilization" xml:space="preserve"><value>Manyetik stabilizasyon</value></data>
   <data name="Terraform_HintCollapsed" xml:space="preserve"><value>Daraltıldı. Genişletmek için etkinleştirin.</value></data>
   <data name="Terraform_HintExpanded" xml:space="preserve"><value>Genişletildi. Daraltmak için etkinleştirin.</value></data>
   <data name="Terraform_InvalidLevels" xml:space="preserve"><value>Her terraform seviyesi 0 veya daha büyük bir sayı olmalıdır. Ondalıklar için nokta kullanın, örneğin 12.5.</value></data>
   <data name="Terraform_InvalidPurification" xml:space="preserve"><value>Arıtma seviyesi 0 veya daha büyük bir sayı olmalıdır. Ondalıklar için nokta kullanın, örneğin 12.5.</value></data>
+  <data name="Terraform_InvalidMagneticStabilization" xml:space="preserve"><value>Manyetik stabilizasyon seviyesi 0 veya daha büyük bir sayı olmalıdır. Ondalıklar için nokta kullanın, örneğin 12.5.</value></data>
   <data name="Terraform_Updated" xml:space="preserve"><value>{0} için terraform seviyeleri güncellendi.</value></data>
   <data name="Inventories_Title" xml:space="preserve"><value>Envanterler</value></data>
   <data name="Inventories_Heading" xml:space="preserve"><value>Envanterler</value></data>

@@ -73,6 +73,53 @@ public sealed class GameFormatKeyMappingTests
         Assert.Equal(before2102, _serializer.Serialize(old));
         Assert.Equal(from2102, _serializer.Serialize(current));
     }
+
+    /// <summary>
+    /// Game 2.206 (the Magnetaris update) renamed <c>playerGaugeToxic</c> to
+    /// <c>playerGaugeDamages</c>. Each save keeps exactly the key it was written with, in place,
+    /// and an edit such as a teleport adds neither.
+    /// </summary>
+    [Theory]
+    [InlineData("playerGaugeToxic")]
+    [InlineData("playerGaugeDamages")]
+    public void Player_DamageGauge_KeepsTheKeyTheSaveWasWrittenWith(string key)
+    {
+        var json =
+            $$"""{"id":1,"name":"a","inventoryId":1,"equipmentId":2,"playerPosition":"0,0,0","playerRotation":"0,0,0,1","playerGaugeOxygen":1.0,"playerGaugeThirst":1.0,"playerGaugeHealth":1.0,"{{key}}":12.5,"host":true,"planetId":"Prime","totalCraftedObjects":0,"totalTerraTokenEarned":0,"cameraView":0}""";
+
+        var player = _serializer.Deserialize<PlayerData>(json, sectionIndex: 2);
+        var teleported = _serializer.Serialize(player with { PlanetId = "Toxicity" });
+
+        Assert.Equal(12.5, (player.PlayerGaugeDamages ?? player.PlayerGaugeToxic)!.Value.Value);
+        Assert.True(player.ExtensionData is null || player.ExtensionData.Count == 0);
+        Assert.Equal(json, _serializer.Serialize(player));
+        Assert.Equal(json.Replace("\"Prime\"", "\"Toxicity\""), teleported);
+    }
+
+    /// <summary>
+    /// Game 2.206 added <c>unitMagneticStabilizationLevel</c> (and <c>specificUnlocks</c>, left
+    /// to ExtensionData) to every terraformation record. The level is nullable so a pre-2.206
+    /// record does not gain it, and both keys keep their place on write.
+    /// </summary>
+    [Fact]
+    public void Terraformation_MagneticStabilization_IsReadWrittenOnlyWhenTheSaveHasIt()
+    {
+        const string before2206 =
+            """{"planetId":"Prime","unitOxygenLevel":1.0,"unitHeatLevel":2.0,"unitPressureLevel":3.0,"unitPlantsLevel":4.0,"unitInsectsLevel":5.0,"unitAnimalsLevel":6.0,"unitPurificationLevel":-1.0}""";
+        const string from2206 =
+            """{"planetId":"Magnetaris","unitOxygenLevel":1.0,"unitHeatLevel":2.0,"unitPressureLevel":3.0,"unitPlantsLevel":4.0,"unitInsectsLevel":5.0,"unitAnimalsLevel":6.0,"unitPurificationLevel":-3.4028234663852887e38,"unitMagneticStabilizationLevel":114.29051971435547,"specificUnlocks":false}""";
+
+        var old = _serializer.Deserialize<PlanetTerraformation>(before2206, sectionIndex: 1);
+        var current = _serializer.Deserialize<PlanetTerraformation>(from2206, sectionIndex: 1);
+
+        Assert.Null(old.UnitMagneticStabilizationLevel);
+        Assert.Equal(114.29051971435547, current.UnitMagneticStabilizationLevel!.Value.Value);
+        Assert.False(current.ExtensionData!.ContainsKey("unitMagneticStabilizationLevel"));
+
+        Assert.Equal(before2206, _serializer.Serialize(old));
+        Assert.Equal(from2206, _serializer.Serialize(current));
+    }
+
     [Fact]
     public void UnknownKey_IsPreservedThroughExtensionData()
     {

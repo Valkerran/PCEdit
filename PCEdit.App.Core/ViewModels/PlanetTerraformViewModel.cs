@@ -8,8 +8,6 @@ namespace PCEdit.App.Core.ViewModels;
 
 public sealed partial class PlanetTerraformViewModel : ObservableObject
 {
-    private const double NotApplicable = -1;
-
     private readonly ISaveFileWorkspace _workspace;
     private readonly IScreenReaderAnnouncer _announcer;
     private readonly ILocalizer _localizer;
@@ -28,7 +26,11 @@ public sealed partial class PlanetTerraformViewModel : ObservableObject
         _localizer = localizer;
         PlanetId = terraformation.PlanetId;
         _saved = terraformation;
-        HasPurification = terraformation.UnitPurificationLevel.Value != NotApplicable;
+        // Any negative value marks "no purification here": -1 up to game 2.104, float.MinValue
+        // from 2.206. A level the player types must be 0 or more, so no real level is lost.
+        HasPurification = terraformation.UnitPurificationLevel.Value >= 0;
+        // The same marker (float.MinValue) on every planet but Magnetaris; absent before 2.206.
+        HasMagneticStabilization = terraformation.UnitMagneticStabilizationLevel?.Value >= 0;
 
         OxygenLevel = terraformation.UnitOxygenLevel.ToString();
         HeatLevel = terraformation.UnitHeatLevel.ToString();
@@ -39,11 +41,16 @@ public sealed partial class PlanetTerraformViewModel : ObservableObject
         PurificationLevel = HasPurification
             ? terraformation.UnitPurificationLevel.ToString()
             : string.Empty;
+        MagneticStabilizationLevel = HasMagneticStabilization
+            ? terraformation.UnitMagneticStabilizationLevel!.Value.ToString()
+            : string.Empty;
     }
 
     public string PlanetId { get; }
 
     public bool HasPurification { get; }
+
+    public bool HasMagneticStabilization { get; }
 
     [ObservableProperty]
     private bool _isExpanded;
@@ -68,6 +75,9 @@ public sealed partial class PlanetTerraformViewModel : ObservableObject
 
     [ObservableProperty]
     private string _purificationLevel = "0";
+
+    [ObservableProperty]
+    private string _magneticStabilizationLevel = "0";
 
     [ObservableProperty]
     private string? _statusMessage;
@@ -115,7 +125,10 @@ public sealed partial class PlanetTerraformViewModel : ObservableObject
             UnitPlantsLevel = KeepIfUnchanged(terraformation.UnitPlantsLevel, levels.Plants),
             UnitInsectsLevel = KeepIfUnchanged(terraformation.UnitInsectsLevel, levels.Insects),
             UnitAnimalsLevel = KeepIfUnchanged(terraformation.UnitAnimalsLevel, levels.Animals),
-            UnitPurificationLevel = KeepIfUnchanged(terraformation.UnitPurificationLevel, levels.Purification)
+            UnitPurificationLevel = KeepIfUnchanged(terraformation.UnitPurificationLevel, levels.Purification),
+            UnitMagneticStabilizationLevel = terraformation.UnitMagneticStabilizationLevel is { } magnetic
+                ? KeepIfUnchanged(magnetic, levels.MagneticStabilization)
+                : null
         });
         _saved = _workspace.Current!.Terraformations.First(terraformation => terraformation.PlanetId == PlanetId);
 
@@ -130,7 +143,7 @@ public sealed partial class PlanetTerraformViewModel : ObservableObject
     }
 
     private bool TryParseLevels(
-        out (double Oxygen, double Heat, double Pressure, double Plants, double Insects, double Animals, double Purification) levels,
+        out (double Oxygen, double Heat, double Pressure, double Plants, double Insects, double Animals, double Purification, double MagneticStabilization) levels,
         out string? error)
     {
         levels = default;
@@ -146,23 +159,36 @@ public sealed partial class PlanetTerraformViewModel : ObservableObject
             return false;
         }
 
-        var purification = _saved.UnitPurificationLevel.Value;
-        if (HasPurification && !TryParseLevel(PurificationLevel, _saved.UnitPurificationLevel, out purification))
+        if (!TryParseShownLevel(HasPurification, PurificationLevel, _saved.UnitPurificationLevel, out var purification))
         {
             error = _localizer[LocKeys.Terraform_InvalidPurification];
             return false;
         }
 
-        levels = (oxygen, heat, pressure, plants, insects, animals, purification);
+        if (!TryParseShownLevel(HasMagneticStabilization, MagneticStabilizationLevel, _saved.UnitMagneticStabilizationLevel, out var magnetic))
+        {
+            error = _localizer[LocKeys.Terraform_InvalidMagneticStabilization];
+            return false;
+        }
+
+        levels = (oxygen, heat, pressure, plants, insects, animals, purification, magnetic);
         error = null;
         return true;
     }
 
     /// <summary>A level is a finite number of 0 or more. A negative one is accepted only when it
     /// is what the save already holds, so a save with such a value does not lock the planet's
-    /// other levels; -1 in particular is how a save marks "no purification" (issue #72).</summary>
+    /// other levels; a negative purification is how a save marks "no purification" (issue #72).</summary>
     private static bool TryParseLevel(string text, GameNumber original, out double level) =>
         NumberInput.TryParseDouble(text, out level) && (level >= 0 || level.Equals(original.Value));
+
+    /// <summary>A level whose row may be hidden: a hidden one is not parsed and stays as saved (0
+    /// stands in for an absent key, which Apply leaves absent).</summary>
+    private static bool TryParseShownLevel(bool shown, string text, GameNumber? saved, out double level)
+    {
+        level = saved?.Value ?? 0;
+        return !shown || TryParseLevel(text, saved!.Value, out level);
+    }
 
     /// <summary>The level as it was, when the player left it alone, so its exact text is kept and
     /// the save diff shows only the edit (issue #85).</summary>

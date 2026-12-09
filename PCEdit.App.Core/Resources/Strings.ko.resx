@@ -120,10 +120,12 @@
   <data name="Terraform_Insects" xml:space="preserve"><value>곤충</value></data>
   <data name="Terraform_Animals" xml:space="preserve"><value>동물</value></data>
   <data name="Terraform_Purification" xml:space="preserve"><value>정화</value></data>
+  <data name="Terraform_MagneticStabilization" xml:space="preserve"><value>자기 안정화</value></data>
   <data name="Terraform_HintCollapsed" xml:space="preserve"><value>접힘. 펼치려면 활성화하세요.</value></data>
   <data name="Terraform_HintExpanded" xml:space="preserve"><value>펼쳐짐. 접으려면 활성화하세요.</value></data>
   <data name="Terraform_InvalidLevels" xml:space="preserve"><value>각 테라포밍 수치는 0 이상의 숫자여야 합니다. 소수점에는 마침표를 사용하세요(예: 12.5).</value></data>
   <data name="Terraform_InvalidPurification" xml:space="preserve"><value>정화 수치는 0 이상의 숫자여야 합니다. 소수점에는 마침표를 사용하세요(예: 12.5).</value></data>
+  <data name="Terraform_InvalidMagneticStabilization" xml:space="preserve"><value>자기 안정화 수치는 0 이상의 숫자여야 합니다. 소수점에는 마침표를 사용하세요(예: 12.5).</value></data>
   <data name="Terraform_Updated" xml:space="preserve"><value>{0}의 테라포밍 수치를 업데이트했습니다.</value></data>
   <data name="Inventories_Title" xml:space="preserve"><value>인벤토리</value></data>
   <data name="Inventories_Heading" xml:space="preserve"><value>인벤토리</value></data>

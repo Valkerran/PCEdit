@@ -207,6 +207,15 @@
       "addedIn": "2.102",
       "deprecatedIn": null
     },
+    "AnimalEffigie11": {
+      "displayName": "Animal Effigy : Myrphos",
+      "category": "furniture",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
     "AnimalEffigie2": {
       "displayName": "Animal Effigy : Allyca",
       "category": "furniture",
@@ -540,6 +549,15 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "Bee1Hatched": {
+      "displayName": "Bee Larva (hatched)",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
     "Bee1Larvae": {
       "displayName": "Bee Larva",
       "category": "larva",
@@ -693,6 +711,15 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "Butterfly10Hatched": {
+      "displayName": "Liux Butterfly Larva (hatched)",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
     "Butterfly10Larvae": {
       "displayName": "Liux Butterfly Larva",
       "category": "larva",
@@ -702,11 +729,29 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "Butterfly11Hatched": {
+      "displayName": "Nere Butterfly Larva (hatched)",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
     "Butterfly11Larvae": {
       "displayName": "Nere Butterfly Larva",
       "category": "larva",
       "canDemand": true,
       "canSupply": true,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
+    "Butterfly12Hatched": {
+      "displayName": "Lorpen Butterfly Larva (hatched)",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
       "deprecated": false,
       "addedIn": null,
       "deprecatedIn": null
@@ -738,11 +783,29 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "Butterfly14Hatched": {
+      "displayName": "Alben Butterfly Larva (hatched)",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
     "Butterfly14Larvae": {
       "displayName": "Alben Butterfly Larva",
       "category": "larva",
       "canDemand": true,
       "canSupply": true,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
+    "Butterfly15Hatched": {
+      "displayName": "Futura Butterfly Larva (hatched)",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
       "deprecated": false,
       "addedIn": null,
       "deprecatedIn": null
@@ -792,6 +855,15 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "Butterfly1Hatched": {
+      "displayName": "Azurae Butterfly Larva (hatched)",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
     "Butterfly1Larvae": {
       "displayName": "Azurae Butterfly Larva",
       "category": "larva",
@@ -819,11 +891,29 @@
       "addedIn": "2.102",
       "deprecatedIn": null
     },
+    "Butterfly2Hatched": {
+      "displayName": "Leani Butterfly Larva (hatched)",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
     "Butterfly2Larvae": {
       "displayName": "Leani Butterfly Larva",
       "category": "larva",
       "canDemand": true,
       "canSupply": true,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
+    "Butterfly3Hatched": {
+      "displayName": "Fensea Butterfly Larva (hatched)",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
       "deprecated": false,
       "addedIn": null,
       "deprecatedIn": null
@@ -837,11 +927,29 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "Butterfly4Hatched": {
+      "displayName": "Galaxe Butterfly Larva (hatched)",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
     "Butterfly4Larvae": {
       "displayName": "Galaxe Butterfly Larva",
       "category": "larva",
       "canDemand": true,
       "canSupply": true,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
+    "Butterfly5Hatched": {
+      "displayName": "Abstreus Butterfly Larva (hatched)",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
       "deprecated": false,
       "addedIn": null,
       "deprecatedIn": null
@@ -855,11 +963,29 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "Butterfly6Hatched": {
+      "displayName": "Empalio Butterfly Larva (hatched)",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
     "Butterfly6Larvae": {
       "displayName": "Empalio Butterfly Larva",
       "category": "larva",
       "canDemand": true,
       "canSupply": true,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
+    "Butterfly7Hatched": {
+      "displayName": "Penga Butterfly Larva (hatched)",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
       "deprecated": false,
       "addedIn": null,
       "deprecatedIn": null
@@ -873,11 +999,29 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "Butterfly8Hatched": {
+      "displayName": "Chevrone Butterfly Larva (hatched)",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
     "Butterfly8Larvae": {
       "displayName": "Chevrone Butterfly Larva",
       "category": "larva",
       "canDemand": true,
       "canSupply": true,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
+    "Butterfly9Hatched": {
+      "displayName": "Aemel Butterfly Larva (hatched)",
+      "category": "larva",
+      "canDemand": false,
+      "canSupply": false,
       "deprecated": false,
       "addedIn": null,
       "deprecatedIn": null
@@ -1042,6 +1186,24 @@
       "canSupply": false,
       "deprecated": false,
       "addedIn": null,
+      "deprecatedIn": null
+    },
+    "ContainerMagnetism1": {
+      "displayName": "Magnetic Material Storage",
+      "category": "container",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "ContainerMagnetism2": {
+      "displayName": "T2 Magnetic Material Storage",
+      "category": "container",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
       "deprecatedIn": null
     },
     "ContainerToxic1": {
@@ -1566,6 +1728,15 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "EscapePodMagnetaris": {
+      "displayName": "Escape Pod (Magnetaris)",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
     "EscapePodToxicity": {
       "displayName": "Escape Pod (Toxicity)",
       "category": "structure",
@@ -1863,6 +2034,15 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "FloatingWater": {
+      "displayName": "Suspended Water Droplet",
+      "category": "food",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
     "FloorAngleGlass": {
       "displayName": "Rounded Glass Floor",
       "category": "structure",
@@ -2014,6 +2194,15 @@
       "canSupply": true,
       "deprecated": false,
       "addedIn": null,
+      "deprecatedIn": null
+    },
+    "Frog17Eggs": {
+      "displayName": "Magnex Frog Eggs",
+      "category": "larva",
+      "canDemand": true,
+      "canSupply": true,
+      "deprecated": false,
+      "addedIn": "2.206",
       "deprecatedIn": null
     },
     "Frog1Eggs": {
@@ -2394,6 +2583,60 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "GoldenMagnetarisEffigie1": {
+      "displayName": "Golden Effigy",
+      "category": "furniture",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "GoldenMagnetarisEffigie2": {
+      "displayName": "Golden Effigy",
+      "category": "furniture",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "GoldenMagnetarisEffigie3": {
+      "displayName": "Golden Effigy",
+      "category": "furniture",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "GoldenMagnetarisEffigie4": {
+      "displayName": "Golden Effigy",
+      "category": "furniture",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "GoldenMagnetarisEffigie5": {
+      "displayName": "Golden Effigy",
+      "category": "furniture",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "GoldenMagnetarisEffigie6": {
+      "displayName": "Golden Effigy",
+      "category": "furniture",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
     "GoldenToxicityEffigie1": {
       "displayName": "Golden Effigy",
       "category": "furniture",
@@ -2745,6 +2988,15 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "LaunchPlatform2": {
+      "displayName": "T2 Launch Platform",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
     "LavaLamp1": {
       "displayName": "Lava Lamp",
       "category": "furniture",
@@ -2772,6 +3024,60 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "LightingCollector1": {
+      "displayName": "T1 Lightning Rod",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "LightingCollector2": {
+      "displayName": "T2 Lightning Rod",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "LightingCollector3": {
+      "displayName": "T3 Lightning Rod",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "LightningProtection1": {
+      "displayName": "T1 Lightning Protection",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "LightningProtection2": {
+      "displayName": "T2 Lightning Protection",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "LightningProtection3": {
+      "displayName": "T3 Lightning Protection",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
     "Locker1": {
       "displayName": "Locker",
       "category": "furniture",
@@ -2790,6 +3096,69 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "MagnetarEnergyCell": {
+      "displayName": "Magnetar Energy Cell",
+      "category": "component",
+      "canDemand": true,
+      "canSupply": true,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "MagnetarEnergyCell2": {
+      "displayName": "T2 Magnetar Energy Cell",
+      "category": "component",
+      "canDemand": true,
+      "canSupply": true,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "MagnetarLightning": {
+      "displayName": "Magnetar Lightning",
+      "category": "ore",
+      "canDemand": true,
+      "canSupply": true,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "MagnetarLiquid": {
+      "displayName": "Liquid Magnetar",
+      "category": "ore",
+      "canDemand": true,
+      "canSupply": true,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "MagnetarOrganic": {
+      "displayName": "Magnetar Fruit",
+      "category": "food",
+      "canDemand": true,
+      "canSupply": true,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "MagnetarPlasma": {
+      "displayName": "Magnetar Plasma",
+      "category": "ore",
+      "canDemand": true,
+      "canSupply": true,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "MagnetarQuantic": {
+      "displayName": "Quantum Magnetar",
+      "category": "ore",
+      "canDemand": true,
+      "canSupply": true,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
     "MagnetarQuartz": {
       "displayName": "Magnetar Quartz",
       "category": "gem",
@@ -2797,6 +3166,42 @@
       "canSupply": true,
       "deprecated": false,
       "addedIn": null,
+      "deprecatedIn": null
+    },
+    "MagnetarWaterCollector1": {
+      "displayName": "Liquid Magnetar Collector",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "MagnetismCraftStation1": {
+      "displayName": "Craft Station - Magnetism",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "Magnets1": {
+      "displayName": "Neodymium Magnets",
+      "category": "component",
+      "canDemand": true,
+      "canSupply": true,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "Magnets2": {
+      "displayName": "Neodymium Super Magnets",
+      "category": "component",
+      "canDemand": true,
+      "canSupply": true,
+      "deprecated": false,
+      "addedIn": "2.206",
       "deprecatedIn": null
     },
     "MapChip": {
@@ -2833,6 +3238,15 @@
       "canSupply": true,
       "deprecated": false,
       "addedIn": null,
+      "deprecatedIn": null
+    },
+    "Minable-Neodymium": {
+      "displayName": "Neodymium",
+      "category": "ore",
+      "canDemand": true,
+      "canSupply": true,
+      "deprecated": false,
+      "addedIn": "2.206",
       "deprecatedIn": null
     },
     "Minable-Tungsten": {
@@ -2941,6 +3355,33 @@
       "canSupply": false,
       "deprecated": false,
       "addedIn": "1.0",
+      "deprecatedIn": null
+    },
+    "MultiToolMagnet1": {
+      "displayName": "Microchip - T1 Magnetic Tool",
+      "category": "equipment",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "MultiToolMagnet2": {
+      "displayName": "Microchip - T2 Magnetic Tool",
+      "category": "equipment",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "MultiToolMagnet3": {
+      "displayName": "Microchip - T3 Magnetic Tool",
+      "category": "equipment",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
       "deprecatedIn": null
     },
     "MultiToolMineSpeed1": {
@@ -3276,6 +3717,42 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "PlasmaCollector1": {
+      "displayName": "T1 Plasma Collector",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "PlasmaCollector2": {
+      "displayName": "T2 Plasma Collector",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "PlasmaCollector3": {
+      "displayName": "T3 Plasma Collector",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "PlasmaCollector4": {
+      "displayName": "T4 Plasma Collector",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
     "PlasticPolymer": {
       "displayName": "Plastic Polymer",
       "category": "component",
@@ -3409,6 +3886,51 @@
       "canSupply": false,
       "deprecated": false,
       "addedIn": null,
+      "deprecatedIn": null
+    },
+    "Poster14": {
+      "displayName": "Poster N",
+      "category": "furniture",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "Poster15": {
+      "displayName": "Poster O",
+      "category": "furniture",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "Poster16": {
+      "displayName": "Poster P",
+      "category": "furniture",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "Poster17": {
+      "displayName": "Poster Q",
+      "category": "furniture",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "Poster18": {
+      "displayName": "Poster R",
+      "category": "furniture",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
       "deprecatedIn": null
     },
     "Poster2": {
@@ -3591,6 +4113,69 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "ReactivableDroneStation": {
+      "displayName": "Reactivatable Drone Station",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "ReactivableFoodGenerator": {
+      "displayName": "Reactivatable Rocket Reactor Maker",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "ReactivableLaunchPlatform2": {
+      "displayName": "Reactivatable T2 Launch Platform",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "ReactivableMagnetismStabilizer1": {
+      "displayName": "Reactivatable Magnetic Stabilizer",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "ReactivableOreExtractor2Aluminium": {
+      "displayName": "Reactivatable Aluminium Extractor",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "ReactivableOreExtractor2Ice": {
+      "displayName": "Reactivatable Ice Extractor",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "ReactivableOreExtractor2RocketReactor": {
+      "displayName": "Reactivatable Crafting Machine",
+      "category": "structure",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
     "RecyclingMachine": {
       "displayName": "Recycling Machine",
       "category": "structure",
@@ -3724,6 +4309,24 @@
       "canSupply": false,
       "deprecated": false,
       "addedIn": "1.518",
+      "deprecatedIn": null
+    },
+    "RocketMagneticStabilization1": {
+      "displayName": "Dyson Magnetosphere's Cell",
+      "category": "rocket",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "RocketMagneticStabilization2": {
+      "displayName": "T2 Dyson Magnetosphere's Cell",
+      "category": "rocket",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
       "deprecatedIn": null
     },
     "RocketMap1": {
@@ -3924,6 +4527,15 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "ScreenMagnetism1": {
+      "displayName": "Screen - Magnetic Stabilization",
+      "category": "furniture",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
     "ScreenMap1": {
       "displayName": "Screen - Mapping",
       "category": "furniture",
@@ -4113,11 +4725,29 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "Seed5Growable": {
+      "displayName": "Orema Plant",
+      "category": "plant",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
     "Seed6": {
       "displayName": "Volnus Plant",
       "category": "seed",
       "canDemand": true,
       "canSupply": true,
+      "deprecated": false,
+      "addedIn": null,
+      "deprecatedIn": null
+    },
+    "Seed6Growable": {
+      "displayName": "Volnus Plant",
+      "category": "plant",
+      "canDemand": false,
+      "canSupply": false,
       "deprecated": false,
       "addedIn": null,
       "deprecatedIn": null
@@ -4480,6 +5110,24 @@
       "canSupply": false,
       "deprecated": false,
       "addedIn": null,
+      "deprecatedIn": null
+    },
+    "Skin-25": {
+      "displayName": "Spacesuit Smuggs",
+      "category": "equipment",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
+    "Skin-26": {
+      "displayName": "Spacesuit Eclaris",
+      "category": "equipment",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
       "deprecatedIn": null
     },
     "SkinDisplayer": {
@@ -5121,6 +5769,15 @@
       "addedIn": "2.102",
       "deprecatedIn": null
     },
+    "Tree19Seed": {
+      "displayName": "Levita Tree Seed",
+      "category": "seed",
+      "canDemand": true,
+      "canSupply": true,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
     "Tree1Seed": {
       "displayName": "Linifolia Tree Seed",
       "category": "seed",
@@ -5598,6 +6255,15 @@
       "addedIn": null,
       "deprecatedIn": null
     },
+    "WardenArtefact1": {
+      "displayName": "Ancient Civilization Artefact",
+      "category": "chip",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
+      "deprecatedIn": null
+    },
     "WardenAustel": {
       "displayName": "Warden's Altar",
       "category": "structure",
@@ -5605,6 +6271,15 @@
       "canSupply": false,
       "deprecated": false,
       "addedIn": null,
+      "deprecatedIn": null
+    },
+    "WardenDecipheringCodex": {
+      "displayName": "Wardens' Deciphering Codex",
+      "category": "chip",
+      "canDemand": false,
+      "canSupply": false,
+      "deprecated": false,
+      "addedIn": "2.206",
       "deprecatedIn": null
     },
     "WardenKey": {

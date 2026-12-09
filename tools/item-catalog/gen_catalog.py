@@ -688,6 +688,83 @@ ITEMS = collections.OrderedDict([
     ("door", ("Living Compartment Door", "structure")),
     ("wallplain", ("Plain Wall", "structure")),
     ("window", ("Living Compartment Window", "structure")),
+    # --- Game 2.206, Magnetaris DLC (2026-12-08): names are the game's GROUP_NAME_* text (#200) ---
+    ("Minable-Neodymium", ("Neodymium", "ore")),
+    ("MagnetarPlasma", ("Magnetar Plasma", "ore")),
+    ("MagnetarLightning", ("Magnetar Lightning", "ore")),
+    ("MagnetarLiquid", ("Liquid Magnetar", "ore")),
+    ("MagnetarQuantic", ("Quantum Magnetar", "ore")),
+    ("MagnetarOrganic", ("Magnetar Fruit", "food")),
+    ("FloatingWater", ("Suspended Water Droplet", "food")),
+    ("Magnets1", ("Neodymium Magnets", "component")),
+    ("Magnets2", ("Neodymium Super Magnets", "component")),
+    ("MagnetarEnergyCell", ("Magnetar Energy Cell", "component")),
+    ("MagnetarEnergyCell2", ("T2 Magnetar Energy Cell", "component")),
+    ("WardenArtefact1", ("Ancient Civilization Artefact", "chip")),
+    ("WardenDecipheringCodex", ("Wardens' Deciphering Codex", "chip")),
+    ("Frog17Eggs", ("Magnex Frog Eggs", "larva")),
+    ("Tree19Seed", ("Levita Tree Seed", "seed")),
+    ("MultiToolMagnet1", ("Microchip - T1 Magnetic Tool", "equipment")),
+    ("MultiToolMagnet2", ("Microchip - T2 Magnetic Tool", "equipment")),
+    ("MultiToolMagnet3", ("Microchip - T3 Magnetic Tool", "equipment")),
+    ("Skin-25", ("Spacesuit Smuggs", "equipment")),
+    ("Skin-26", ("Spacesuit Eclaris", "equipment")),
+    ("ContainerMagnetism1", ("Magnetic Material Storage", "container")),
+    ("ContainerMagnetism2", ("T2 Magnetic Material Storage", "container")),
+    ("EscapePodMagnetaris", ("Escape Pod (Magnetaris)", "structure")),  # no English text; named like its siblings
+    ("LaunchPlatform2", ("T2 Launch Platform", "structure")),
+    ("LightingCollector1", ("T1 Lightning Rod", "structure")),
+    ("LightingCollector2", ("T2 Lightning Rod", "structure")),
+    ("LightingCollector3", ("T3 Lightning Rod", "structure")),
+    ("LightningProtection1", ("T1 Lightning Protection", "structure")),
+    ("LightningProtection2", ("T2 Lightning Protection", "structure")),
+    ("LightningProtection3", ("T3 Lightning Protection", "structure")),
+    ("MagnetarWaterCollector1", ("Liquid Magnetar Collector", "structure")),
+    ("MagnetismCraftStation1", ("Craft Station - Magnetism", "structure")),
+    ("PlasmaCollector1", ("T1 Plasma Collector", "structure")),
+    ("PlasmaCollector2", ("T2 Plasma Collector", "structure")),
+    ("PlasmaCollector3", ("T3 Plasma Collector", "structure")),
+    ("PlasmaCollector4", ("T4 Plasma Collector", "structure")),
+    ("ReactivableDroneStation", ("Reactivatable Drone Station", "structure")),
+    ("ReactivableFoodGenerator", ("Reactivatable Rocket Reactor Maker", "structure")),
+    ("ReactivableLaunchPlatform2", ("Reactivatable T2 Launch Platform", "structure")),
+    ("ReactivableMagnetismStabilizer1", ("Reactivatable Magnetic Stabilizer", "structure")),
+    ("ReactivableOreExtractor2Aluminium", ("Reactivatable Aluminium Extractor", "structure")),
+    ("ReactivableOreExtractor2Ice", ("Reactivatable Ice Extractor", "structure")),
+    ("ReactivableOreExtractor2RocketReactor", ("Reactivatable Crafting Machine", "structure")),
+    ("AnimalEffigie11", ("Animal Effigy : Myrphos", "furniture")),
+    ("GoldenMagnetarisEffigie1", ("Golden Effigy", "furniture")),
+    ("GoldenMagnetarisEffigie2", ("Golden Effigy", "furniture")),
+    ("GoldenMagnetarisEffigie3", ("Golden Effigy", "furniture")),
+    ("GoldenMagnetarisEffigie4", ("Golden Effigy", "furniture")),
+    ("GoldenMagnetarisEffigie5", ("Golden Effigy", "furniture")),
+    ("GoldenMagnetarisEffigie6", ("Golden Effigy", "furniture")),
+    ("Poster14", ("Poster N", "furniture")),
+    ("Poster15", ("Poster O", "furniture")),
+    ("Poster16", ("Poster P", "furniture")),
+    ("Poster17", ("Poster Q", "furniture")),
+    ("Poster18", ("Poster R", "furniture")),
+    ("ScreenMagnetism1", ("Screen - Magnetic Stabilization", "furniture")),
+    ("RocketMagneticStabilization1", ("Dyson Magnetosphere's Cell", "rocket")),
+    ("RocketMagneticStabilization2", ("T2 Dyson Magnetosphere's Cell", "rocket")),
+    # Internal variants with no English text in the game's table; named after their siblings.
+    ("Bee1Hatched", ("Bee Larva (hatched)", "larva")),
+    ("Butterfly1Hatched", ("Azurae Butterfly Larva (hatched)", "larva")),
+    ("Butterfly2Hatched", ("Leani Butterfly Larva (hatched)", "larva")),
+    ("Butterfly3Hatched", ("Fensea Butterfly Larva (hatched)", "larva")),
+    ("Butterfly4Hatched", ("Galaxe Butterfly Larva (hatched)", "larva")),
+    ("Butterfly5Hatched", ("Abstreus Butterfly Larva (hatched)", "larva")),
+    ("Butterfly6Hatched", ("Empalio Butterfly Larva (hatched)", "larva")),
+    ("Butterfly7Hatched", ("Penga Butterfly Larva (hatched)", "larva")),
+    ("Butterfly8Hatched", ("Chevrone Butterfly Larva (hatched)", "larva")),
+    ("Butterfly9Hatched", ("Aemel Butterfly Larva (hatched)", "larva")),
+    ("Butterfly10Hatched", ("Liux Butterfly Larva (hatched)", "larva")),
+    ("Butterfly11Hatched", ("Nere Butterfly Larva (hatched)", "larva")),
+    ("Butterfly12Hatched", ("Lorpen Butterfly Larva (hatched)", "larva")),
+    ("Butterfly14Hatched", ("Alben Butterfly Larva (hatched)", "larva")),
+    ("Butterfly15Hatched", ("Futura Butterfly Larva (hatched)", "larva")),
+    ("Seed5Growable", ("Orema Plant", "plant")),
+    ("Seed6Growable", ("Volnus Plant", "plant")),
 ])
 
 # Items observed in demandGrps/supplyGrps across the sample saves. A future item needs
@@ -732,6 +809,15 @@ LOGISTICS_IDS = {
     "Vegetable1Seed", "Vegetable2Growable", "Vegetable2Seed", "Vegetable3Growable",
     "Vegetable3Seed", "WaterBottle1", "Zeolite", "astrofood", "astrofood2", "honey", "ice",
     "Phytoplankton4",
+}
+
+# Game 2.206 (Magnetaris) items no save has used in a demand/supply group yet: inferred from their
+# nearest catalogued analogues (Minable-Tungsten, FusionEnergyCell, Frog16Eggs, Tree18Seed), not
+# observed. Re-check with report_missing.py once a save uses them (#200, #201).
+LOGISTICS_IDS |= {
+    "Minable-Neodymium", "MagnetarPlasma", "MagnetarLightning", "MagnetarLiquid", "MagnetarQuantic",
+    "MagnetarOrganic", "Magnets1", "Magnets2", "MagnetarEnergyCell", "MagnetarEnergyCell2",
+    "Frog17Eggs", "Tree19Seed",
 }
 
 # gid -> [addedIn, deprecatedIn]. Either may stay None ("version unknown") -- most
@@ -873,6 +959,26 @@ added("2.102",
       "InsideLamp2", "Drone3", "RocketOxygen2", "AnimalEffigie10", "Butterfly21Larvae")
 deprecated("2.102", "Phytoplankton2", "Phytoplankton3")
 
+
+# --- v2.206 Magnetaris DLC (2026-12-08): the 57 ids the 2.206 text table names that 2.104 did not,
+# plus EscapePodMagnetaris (in a save, absent from the table) (#200) ---
+added("2.206",
+      "Minable-Neodymium", "MagnetarPlasma", "MagnetarLightning", "MagnetarLiquid",
+      "MagnetarQuantic", "MagnetarOrganic", "FloatingWater", "Magnets1", "Magnets2",
+      "MagnetarEnergyCell", "MagnetarEnergyCell2", "WardenArtefact1", "WardenDecipheringCodex",
+      "Frog17Eggs", "Tree19Seed", "MultiToolMagnet1", "MultiToolMagnet2", "MultiToolMagnet3",
+      "Skin-25", "Skin-26", "ContainerMagnetism1", "ContainerMagnetism2",
+      "EscapePodMagnetaris", "LaunchPlatform2", "LightingCollector1", "LightingCollector2",
+      "LightingCollector3", "LightningProtection1", "LightningProtection2",
+      "LightningProtection3", "MagnetarWaterCollector1", "MagnetismCraftStation1",
+      "PlasmaCollector1", "PlasmaCollector2", "PlasmaCollector3", "PlasmaCollector4",
+      "ReactivableDroneStation", "ReactivableFoodGenerator", "ReactivableLaunchPlatform2",
+      "ReactivableMagnetismStabilizer1", "ReactivableOreExtractor2Aluminium",
+      "ReactivableOreExtractor2Ice", "ReactivableOreExtractor2RocketReactor",
+      "AnimalEffigie11", "GoldenMagnetarisEffigie1", "GoldenMagnetarisEffigie2",
+      "GoldenMagnetarisEffigie3", "GoldenMagnetarisEffigie4", "GoldenMagnetarisEffigie5",
+      "GoldenMagnetarisEffigie6", "Poster14", "Poster15", "Poster16", "Poster17", "Poster18",
+      "ScreenMagnetism1", "RocketMagneticStabilization1", "RocketMagneticStabilization2")
 
 def main():
     out = collections.OrderedDict()

@@ -160,7 +160,7 @@
                                     </Button>
 
                                     <StackPanel IsVisible="{Binding IsExpanded}" Margin="16" Spacing="12">
-                                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
                                               RowSpacing="8" ColumnSpacing="12">
                                             <TextBlock Grid.Row="0" Grid.Column="0" Text="{m:Loc Terraform_Oxygen}" VerticalAlignment="Center" />
                                             <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding OxygenLevel}"
@@ -185,6 +185,11 @@
                                             <TextBox   Grid.Row="6" Grid.Column="1" Text="{Binding PurificationLevel}"
                                                        IsVisible="{Binding HasPurification}"
                                                        AutomationProperties.Name="{m:Loc Terraform_Purification}" />
+                                            <TextBlock Grid.Row="7" Grid.Column="0" Text="{m:Loc Terraform_MagneticStabilization}" VerticalAlignment="Center"
+                                                       IsVisible="{Binding HasMagneticStabilization}" />
+                                            <TextBox   Grid.Row="7" Grid.Column="1" Text="{Binding MagneticStabilizationLevel}"
+                                                       IsVisible="{Binding HasMagneticStabilization}"
+                                                       AutomationProperties.Name="{m:Loc Terraform_MagneticStabilization}" />
                                         </Grid>
 
                                         <Button Classes="accent" HorizontalAlignment="Left"

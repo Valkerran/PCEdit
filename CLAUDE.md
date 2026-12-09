@@ -186,7 +186,7 @@ in this format — a hand-maintained reference/fixture. Do not let a load→save
 `linkedWo`, a labelled container `text`, a logistics container, a deliberately-unknown key); `PCEdit.SaveFileHandler.Tests` links it into `TestData/`. Regenerate it with a byte-writing script, not an editor —
 it has no trailing newline and must keep its exact bytes (`.gitattributes` marks it `-text`).
 
-Three more real fixtures cover **game versions 2.102 and 2.103**, all byte-exact and all `-text`:
+Four more real fixtures cover **game versions 2.102, 2.103 and 2.206**, all byte-exact and all `-text`:
 
 | Fixture | Game | Platform | BOM | Shape |
 |---|---|---|---|---|
@@ -195,6 +195,7 @@ Three more real fixtures cover **game versions 2.102 and 2.103**, all byte-exact
 | `Humble-2.102.json` | 2.102 | Steam | yes | single planet (Humble) |
 | `Humble-2.103.json` | 2.103 | Steam | yes | the same Humble world, re-saved by 2.103 |
 | `Interplanetary-2.102.json` | 2.102 | Xbox / PC Game Pass (WGS) | **no** | Prime + Aqualis + Selenea |
+| `Magnetaris-2.206.json` | 2.206 | Steam | yes | a new Magnetaris world ("Magnus"): `playerGaugeDamages`, float.MinValue purification |
 
 `Interplanetary-2.102.json` is a raw WGS blob exactly as the game wrote it, so it is the only
 fixture that proves the BOM-less Game Pass path end-to-end on real bytes
@@ -213,6 +214,18 @@ any future version-added field. 2.103 changed nothing: the same Humble world sav
 2.103 has identical keys in every section (Steam only; no 2.103 Game Pass save has been checked).
 2.104 changed nothing either: a Steam 2.104 Prime save has the same keys as `Standard-2.json`
 (2.103) and round-trips byte-identical; it added one content id, `SpaceMultiplierPurification`.
+**2.206** (the Magnetaris DLC update) renamed the player's `playerGaugeToxic` to
+`playerGaugeDamages` in every save, whatever planet the player is on: both are `GameNumber?`
+on `PlayerData`, in the game's key order, so each save keeps exactly the key it was written with
+(the Overview shows whichever is present). It also marks a planet with no purification as
+`-3.4028234663852887e38` (float.MinValue) instead of `-1.0`, so `PlanetTerraformViewModel`
+treats any negative purification as "not applicable". Every terraformation gains
+`unitMagneticStabilizationLevel` (Magnetaris's own level; float.MinValue elsewhere), modelled as
+`PlanetTerraformation.UnitMagneticStabilizationLevel` (`GameNumber?`, so an older save does not
+gain it) and editable on the Overview where it is 0 or more, by the same rule as purification.
+New keys left to `ExtensionData`, which keeps them in place: `specificUnlocks` on every
+terraformation, and `hunger` / `liPlanet` on world objects. `Magnetaris-2.206.json` ("Magnus") is
+the fixture; issues #197-#202 hold the full 2.206 audit.
 `tools/save-diff/diff_saves.py` produces this comparison for a new game build (see `tools/save-diff/README.md`); `tools/item-catalog/report_missing.py` then lists the
 content ids the app's catalogs do not cover yet.
 

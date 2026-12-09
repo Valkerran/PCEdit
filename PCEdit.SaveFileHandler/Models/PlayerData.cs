@@ -28,8 +28,14 @@ public sealed record PlayerData
     [JsonRequired]
     public GameNumber PlayerGaugeHealth { get; init; }
 
-    [JsonRequired]
-    public GameNumber PlayerGaugeToxic { get; init; }
+    /// <summary>Written up to game 2.104; 2.206 renamed it to <see cref="PlayerGaugeDamages"/>.</summary>
+    public GameNumber? PlayerGaugeToxic { get; init; }
+
+    /// <summary>
+    /// Game 2.206 (the Magnetaris update) writes this in place of <see cref="PlayerGaugeToxic"/>.
+    /// Both are nullable so each save keeps exactly the key it was written with.
+    /// </summary>
+    public GameNumber? PlayerGaugeDamages { get; init; }
 
     [JsonRequired]
     public bool Host { get; init; }

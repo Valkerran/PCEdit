@@ -120,10 +120,12 @@
   <data name="Terraform_Insects" xml:space="preserve"><value>Insectos</value></data>
   <data name="Terraform_Animals" xml:space="preserve"><value>Animales</value></data>
   <data name="Terraform_Purification" xml:space="preserve"><value>Purificación</value></data>
+  <data name="Terraform_MagneticStabilization" xml:space="preserve"><value>Estabilización magnética</value></data>
   <data name="Terraform_HintCollapsed" xml:space="preserve"><value>Contraído. Actívalo para expandir.</value></data>
   <data name="Terraform_HintExpanded" xml:space="preserve"><value>Expandido. Actívalo para contraer.</value></data>
   <data name="Terraform_InvalidLevels" xml:space="preserve"><value>Cada nivel de terraformación debe ser un número igual o mayor que 0. Usa un punto para los decimales, por ejemplo 12.5.</value></data>
   <data name="Terraform_InvalidPurification" xml:space="preserve"><value>El nivel de purificación debe ser un número igual o mayor que 0. Usa un punto para los decimales, por ejemplo 12.5.</value></data>
+  <data name="Terraform_InvalidMagneticStabilization" xml:space="preserve"><value>El nivel de estabilización magnética debe ser un número igual o mayor que 0. Usa un punto para los decimales, por ejemplo 12.5.</value></data>
   <data name="Terraform_Updated" xml:space="preserve"><value>Niveles de terraformación actualizados para {0}.</value></data>
   <data name="Inventories_Title" xml:space="preserve"><value>Inventarios</value></data>
   <data name="Inventories_Heading" xml:space="preserve"><value>Inventarios</value></data>
