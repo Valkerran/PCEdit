@@ -17,10 +17,11 @@ Unofficial fan tool — not affiliated with or endorsed by the developers of The
 > [DISCLAIMER.md](DISCLAIMER.md). Provided as is, without warranty of any kind.
 
 **Game versions.** Tested against The Planet Crafter **2.008**, **2.102** (the *Skeo* update),
-**2.103** and **2.104** — 2.008 and 2.102 on both Steam and Xbox / PC Game Pass, 2.103 and 2.104
-on Steam. The save format is the same across all four, so older saves still open and still save back unchanged. Content added in 2.102 that PCEdit does not have a friendly
-name for yet shows up under its raw in-game id — it is still editable and moves between
-inventories normally.
+**2.103**, **2.104** and **2.206** (the *Magnetaris* DLC update) — 2.008 and 2.102 on both Steam
+and Xbox / PC Game Pass, the rest on Steam. 2.206 changed a few keys in the save format; PCEdit
+1.10.0 and later reads both, and saves from any of these versions open and save back unchanged.
+Content that PCEdit does not have a friendly name for yet shows up under its raw in-game id — it is
+still editable and moves between inventories normally.
 
 ## Documentation
 

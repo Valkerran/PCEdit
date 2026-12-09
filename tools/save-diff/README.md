@@ -51,3 +51,22 @@ section count/order, BOM behaviour and **every key in all ten sections were unch
 metadata difference was `version`. Two unrelated 2.103 Prime saves (7,000+ world objects each)
 confirmed it: no key absent from every 2.008 / 2.102 sample, byte-identical PCEdit round-trip, and
 `report_missing.py` found no uncovered content ids. No model change was needed.
+
+## Result for 2.104 → 2.206 (Magnetaris DLC)
+
+Checked on Steam only, on six saves re-saved by 2.206 — one per start world (Prime, Humble,
+Toxicity, Magnetaris, Selenea, and Prime with the player on Aqualis) — against the same worlds
+saved by 2.102 / 2.103. `Chill-1` (Humble) and `Chill-2` (Toxicity) were not played in between, so
+their diff is the pure format change. Framing, section count/order and BOM behaviour were
+unchanged. Changed keys:
+
+- **Section 2:** `playerGaugeToxic` renamed `playerGaugeDamages` in every save, on every planet
+  (same position). Both are nullable on `PlayerData`; each save keeps its own spelling.
+- **Section 1:** `unitMagneticStabilizationLevel` and `specificUnlocks` added to every record; the
+  "no purification" value became float.MinValue (`-3.4028234663852887e38`) instead of `-1.0`.
+- **Section 3:** `hunger` (on `DNASequence`) and `liPlanet` (on `InterplanetaryExchangePlatform1`)
+  appeared; preserved in place by `WorldObjectConverter`.
+
+`report_missing.py` found six new ids in the Magnetaris save; the game's own name table showed
+57 named ids the catalog lacked. `Magnetaris-2.206.json` is the fixture. Full audit: issues
+#197–#202.
