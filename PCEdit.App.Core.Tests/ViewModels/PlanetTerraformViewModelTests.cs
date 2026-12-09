@@ -132,6 +132,66 @@ public sealed class PlanetTerraformViewModelTests
         Assert.Equal(marker, Assert.Single(workspace.Current!.Terraformations).UnitPurificationLevel.ToString());
     }
 
+    // Game 2.206 added the Magnetaris level; every other planet holds float.MinValue.
+    private const string MagnetarisLevels =
+        """{"planetId":"Magnetaris","unitOxygenLevel":1.0,"unitHeatLevel":2.0,"unitPressureLevel":3.0,"unitPlantsLevel":4.0,"unitInsectsLevel":5.0,"unitAnimalsLevel":6.0,"unitPurificationLevel":-3.4028234663852887e38,"unitMagneticStabilizationLevel":114.29051971435547,"specificUnlocks":false}""";
+
+    [Fact]
+    public void Apply_MagneticStabilization_IsShownAndEditable()
+    {
+        var (vm, workspace) = Create(Read(MagnetarisLevels));
+
+        Assert.True(vm.HasMagneticStabilization);
+        Assert.Equal("114.29051971435547", vm.MagneticStabilizationLevel);
+
+        vm.MagneticStabilizationLevel = "500";
+        vm.ApplyCommand.Execute(null);
+
+        var applied = Assert.Single(workspace.Current!.Terraformations);
+        Assert.Equal(StatusKind.Success, vm.StatusKind);
+        Assert.Equal("500.0", applied.UnitMagneticStabilizationLevel.ToString());
+    }
+
+    [Fact]
+    public void Load_NoMagneticStabilizationMarker_HidesTheRowAndKeepsItOnApply()
+    {
+        var (vm, workspace) = Create(Read(MagnetarisLevels.Replace("114.29051971435547", "-3.4028234663852887e38")));
+
+        vm.OxygenLevel = "2";
+        vm.ApplyCommand.Execute(null);
+
+        Assert.False(vm.HasMagneticStabilization);
+        Assert.Equal(StatusKind.Success, vm.StatusKind);
+        Assert.Equal("-3.4028234663852887e38", Assert.Single(workspace.Current!.Terraformations).UnitMagneticStabilizationLevel.ToString());
+    }
+
+    // A save from before 2.206 has no such key and must not gain one.
+    [Fact]
+    public void Apply_SaveWithoutMagneticStabilization_DoesNotGainIt()
+    {
+        var (vm, workspace) = Create(Read(Levels));
+
+        vm.OxygenLevel = "2";
+        vm.ApplyCommand.Execute(null);
+
+        Assert.False(vm.HasMagneticStabilization);
+        Assert.Equal(StatusKind.Success, vm.StatusKind);
+        Assert.Null(Assert.Single(workspace.Current!.Terraformations).UnitMagneticStabilizationLevel);
+    }
+
+    [Fact]
+    public void Apply_NegativeMagneticStabilization_IsRefused()
+    {
+        var (vm, workspace) = Create(Read(MagnetarisLevels));
+        vm.MagneticStabilizationLevel = "-1";
+
+        vm.ApplyCommand.Execute(null);
+
+        Assert.Equal(StatusKind.Error, vm.StatusKind);
+        Assert.Equal(new Localizer()[LocKeys.Terraform_InvalidMagneticStabilization], vm.StatusMessage);
+        Assert.False(workspace.IsDirty);
+    }
+
     // No real save is known to hold a negative level, but one that did must not lock the planet:
     // a negative value is accepted only when it is what the save already holds.
     [Fact]

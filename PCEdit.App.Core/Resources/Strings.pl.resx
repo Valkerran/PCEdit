@@ -120,10 +120,12 @@
   <data name="Terraform_Insects" xml:space="preserve"><value>Owady</value></data>
   <data name="Terraform_Animals" xml:space="preserve"><value>Zwierzęta</value></data>
   <data name="Terraform_Purification" xml:space="preserve"><value>Oczyszczanie</value></data>
+  <data name="Terraform_MagneticStabilization" xml:space="preserve"><value>Stabilizacja magnetyczna</value></data>
   <data name="Terraform_HintCollapsed" xml:space="preserve"><value>Zwinięte. Aktywuj, aby rozwinąć.</value></data>
   <data name="Terraform_HintExpanded" xml:space="preserve"><value>Rozwinięte. Aktywuj, aby zwinąć.</value></data>
   <data name="Terraform_InvalidLevels" xml:space="preserve"><value>Każdy poziom terraformacji musi być liczbą równą 0 lub większą. Użyj kropki jako separatora dziesiętnego, na przykład 12.5.</value></data>
   <data name="Terraform_InvalidPurification" xml:space="preserve"><value>Poziom oczyszczania musi być liczbą równą 0 lub większą. Użyj kropki jako separatora dziesiętnego, na przykład 12.5.</value></data>
+  <data name="Terraform_InvalidMagneticStabilization" xml:space="preserve"><value>Poziom stabilizacji magnetycznej musi być liczbą równą 0 lub większą. Użyj kropki jako separatora dziesiętnego, na przykład 12.5.</value></data>
   <data name="Terraform_Updated" xml:space="preserve"><value>Zaktualizowano poziomy terraformacji dla {0}.</value></data>
   <data name="Inventories_Title" xml:space="preserve"><value>Ekwipunki</value></data>
   <data name="Inventories_Heading" xml:space="preserve"><value>Ekwipunki</value></data>

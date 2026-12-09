@@ -219,10 +219,13 @@ any future version-added field. 2.103 changed nothing: the same Humble world sav
 on `PlayerData`, in the game's key order, so each save keeps exactly the key it was written with
 (the Overview shows whichever is present). It also marks a planet with no purification as
 `-3.4028234663852887e38` (float.MinValue) instead of `-1.0`, so `PlanetTerraformViewModel`
-treats any negative purification as "not applicable". New keys left to `ExtensionData`, which
-keeps them in place: `unitMagneticStabilizationLevel` (Magnetaris's own level; float.MinValue
-elsewhere) and `specificUnlocks` on every terraformation, and `hunger` / `liPlanet` on world
-objects. `Magnetaris-2.206.json` ("Magnus") is the fixture.
+treats any negative purification as "not applicable". Every terraformation gains
+`unitMagneticStabilizationLevel` (Magnetaris's own level; float.MinValue elsewhere), modelled as
+`PlanetTerraformation.UnitMagneticStabilizationLevel` (`GameNumber?`, so an older save does not
+gain it) and editable on the Overview where it is 0 or more, by the same rule as purification.
+New keys left to `ExtensionData`, which keeps them in place: `specificUnlocks` on every
+terraformation, and `hunger` / `liPlanet` on world objects. `Magnetaris-2.206.json` ("Magnus") is
+the fixture; issues #197-#202 hold the full 2.206 audit.
 `tools/save-diff/diff_saves.py` produces this comparison for a new game build (see `tools/save-diff/README.md`); `tools/item-catalog/report_missing.py` then lists the
 content ids the app's catalogs do not cover yet.
 

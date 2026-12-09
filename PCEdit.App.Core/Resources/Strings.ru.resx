@@ -120,10 +120,12 @@
   <data name="Terraform_Insects" xml:space="preserve"><value>Насекомые</value></data>
   <data name="Terraform_Animals" xml:space="preserve"><value>Животные</value></data>
   <data name="Terraform_Purification" xml:space="preserve"><value>Очистка</value></data>
+  <data name="Terraform_MagneticStabilization" xml:space="preserve"><value>Магнитная стабилизация</value></data>
   <data name="Terraform_HintCollapsed" xml:space="preserve"><value>Свёрнуто. Активируйте, чтобы развернуть.</value></data>
   <data name="Terraform_HintExpanded" xml:space="preserve"><value>Развёрнуто. Активируйте, чтобы свернуть.</value></data>
   <data name="Terraform_InvalidLevels" xml:space="preserve"><value>Каждый уровень терраформирования должен быть числом не меньше 0. Используйте точку для десятичных дробей, например 12.5.</value></data>
   <data name="Terraform_InvalidPurification" xml:space="preserve"><value>Уровень очистки должен быть числом не меньше 0. Используйте точку для десятичных дробей, например 12.5.</value></data>
+  <data name="Terraform_InvalidMagneticStabilization" xml:space="preserve"><value>Уровень магнитной стабилизации должен быть числом не меньше 0. Используйте точку для десятичных дробей, например 12.5.</value></data>
   <data name="Terraform_Updated" xml:space="preserve"><value>Уровни терраформирования обновлены для {0}.</value></data>
   <data name="Inventories_Title" xml:space="preserve"><value>Инвентари</value></data>
   <data name="Inventories_Heading" xml:space="preserve"><value>Инвентари</value></data>

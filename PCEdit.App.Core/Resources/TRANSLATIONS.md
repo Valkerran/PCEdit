@@ -136,6 +136,12 @@ The consistent error reporting (v1.8.2, issue #134) removed `Save_FailedAnnounce
 now announced as `Announce_ErrorPrefix` around `Save_Failed`) and `SelectInv_MoveFailedTitle` (the
 dialog it titled is gone).
 
+The game 2.206 (Magnetaris) pass added `Terraform_MagneticStabilization` and
+`Terraform_InvalidMagneticStabilization`. In every non-English locale the label is the game's own
+translation (`WORLDUNIT_MagneticStabilization` in its text table; pt-BR and pt-PT share the game's
+single Portuguese string), and en-GB spells it "stabilisation". The error messages follow each
+locale's `Terraform_InvalidPurification` and are machine-translated.
+
 The dialog accessibility pass (v1.8.9, issues #80 and #104) added
 `Logistics_{ClearDemand,ClearSupply,AddDemand,AddSupply}A11y` — screen-reader names only, never
 shown — machine-translated with each language's existing words from `Logistics_DemandHeading` /

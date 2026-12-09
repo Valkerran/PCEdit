@@ -120,10 +120,12 @@
   <data name="Terraform_Insects" xml:space="preserve"><value>昆蟲</value></data>
   <data name="Terraform_Animals" xml:space="preserve"><value>動物</value></data>
   <data name="Terraform_Purification" xml:space="preserve"><value>淨化</value></data>
+  <data name="Terraform_MagneticStabilization" xml:space="preserve"><value>磁力穩定</value></data>
   <data name="Terraform_HintCollapsed" xml:space="preserve"><value>已摺疊。啟用以展開。</value></data>
   <data name="Terraform_HintExpanded" xml:space="preserve"><value>已展開。啟用以摺疊。</value></data>
   <data name="Terraform_InvalidLevels" xml:space="preserve"><value>每個地球化數值必須是不小於 0 的數字。小數請使用小數點，例如 12.5。</value></data>
   <data name="Terraform_InvalidPurification" xml:space="preserve"><value>淨化數值必須是不小於 0 的數字。小數請使用小數點，例如 12.5。</value></data>
+  <data name="Terraform_InvalidMagneticStabilization" xml:space="preserve"><value>磁力穩定數值必須是不小於 0 的數字。小數請使用小數點，例如 12.5。</value></data>
   <data name="Terraform_Updated" xml:space="preserve"><value>已更新 {0} 的地球化數值。</value></data>
   <data name="Inventories_Title" xml:space="preserve"><value>庫存</value></data>
   <data name="Inventories_Heading" xml:space="preserve"><value>庫存</value></data>

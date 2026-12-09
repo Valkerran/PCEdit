@@ -120,10 +120,12 @@
   <data name="Terraform_Insects" xml:space="preserve"><value>昆虫</value></data>
   <data name="Terraform_Animals" xml:space="preserve"><value>動物</value></data>
   <data name="Terraform_Purification" xml:space="preserve"><value>浄化</value></data>
+  <data name="Terraform_MagneticStabilization" xml:space="preserve"><value>磁気安定化</value></data>
   <data name="Terraform_HintCollapsed" xml:space="preserve"><value>折りたたみ中。展開するには有効化してください。</value></data>
   <data name="Terraform_HintExpanded" xml:space="preserve"><value>展開中。折りたたむには有効化してください。</value></data>
   <data name="Terraform_InvalidLevels" xml:space="preserve"><value>各テラフォーミング値は 0 以上の数値である必要があります。小数点にはピリオドを使用してください (例: 12.5)。</value></data>
   <data name="Terraform_InvalidPurification" xml:space="preserve"><value>浄化値は 0 以上の数値である必要があります。小数点にはピリオドを使用してください (例: 12.5)。</value></data>
+  <data name="Terraform_InvalidMagneticStabilization" xml:space="preserve"><value>磁気安定化の値は 0 以上の数値である必要があります。小数点にはピリオドを使用してください (例: 12.5)。</value></data>
   <data name="Terraform_Updated" xml:space="preserve"><value>{0} のテラフォーミング値を更新しました。</value></data>
   <data name="Inventories_Title" xml:space="preserve"><value>インベントリ</value></data>
   <data name="Inventories_Heading" xml:space="preserve"><value>インベントリ</value></data>

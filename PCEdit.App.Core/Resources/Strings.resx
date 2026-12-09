@@ -183,10 +183,12 @@
   <data name="Terraform_Insects" xml:space="preserve"><value>Insects</value></data>
   <data name="Terraform_Animals" xml:space="preserve"><value>Animals</value></data>
   <data name="Terraform_Purification" xml:space="preserve"><value>Purification</value></data>
+  <data name="Terraform_MagneticStabilization" xml:space="preserve"><value>Magnetic stabilization</value></data>
   <data name="Terraform_HintCollapsed" xml:space="preserve"><value>Collapsed. Activate to expand.</value></data>
   <data name="Terraform_HintExpanded" xml:space="preserve"><value>Expanded. Activate to collapse.</value></data>
   <data name="Terraform_InvalidLevels" xml:space="preserve"><value>Each terraform level must be a number of 0 or more. Use a dot for decimals, for example 12.5.</value></data>
   <data name="Terraform_InvalidPurification" xml:space="preserve"><value>The purification level must be a number of 0 or more. Use a dot for decimals, for example 12.5.</value></data>
+  <data name="Terraform_InvalidMagneticStabilization" xml:space="preserve"><value>The magnetic stabilization level must be a number of 0 or more. Use a dot for decimals, for example 12.5.</value></data>
   <data name="Terraform_Updated" xml:space="preserve"><value>Terraform levels updated for {0}.</value></data>
 
   <data name="Inventories_Title" xml:space="preserve"><value>Inventories</value></data>

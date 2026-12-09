@@ -78,6 +78,7 @@ public static class LocKeys
     public const string Terraform_HintExpanded = "Terraform_HintExpanded";
     public const string Terraform_InvalidLevels = "Terraform_InvalidLevels";
     public const string Terraform_InvalidPurification = "Terraform_InvalidPurification";
+    public const string Terraform_InvalidMagneticStabilization = "Terraform_InvalidMagneticStabilization";
     public const string Terraform_Updated = "Terraform_Updated";
 
     public const string Inventories_MoveA11y = "Inventories_MoveA11y";

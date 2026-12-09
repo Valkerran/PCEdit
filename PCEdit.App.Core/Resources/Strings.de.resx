@@ -120,10 +120,12 @@
   <data name="Terraform_Insects" xml:space="preserve"><value>Insekten</value></data>
   <data name="Terraform_Animals" xml:space="preserve"><value>Tiere</value></data>
   <data name="Terraform_Purification" xml:space="preserve"><value>Reinigung</value></data>
+  <data name="Terraform_MagneticStabilization" xml:space="preserve"><value>Magnetische Stabilisierung</value></data>
   <data name="Terraform_HintCollapsed" xml:space="preserve"><value>Eingeklappt. Aktivieren zum Ausklappen.</value></data>
   <data name="Terraform_HintExpanded" xml:space="preserve"><value>Ausgeklappt. Aktivieren zum Einklappen.</value></data>
   <data name="Terraform_InvalidLevels" xml:space="preserve"><value>Jeder Terraforming-Wert muss eine Zahl ab 0 sein. Verwende einen Punkt als Dezimaltrennzeichen, zum Beispiel 12.5.</value></data>
   <data name="Terraform_InvalidPurification" xml:space="preserve"><value>Der Reinigungswert muss eine Zahl ab 0 sein. Verwende einen Punkt als Dezimaltrennzeichen, zum Beispiel 12.5.</value></data>
+  <data name="Terraform_InvalidMagneticStabilization" xml:space="preserve"><value>Der Wert der magnetischen Stabilisierung muss eine Zahl ab 0 sein. Verwende einen Punkt als Dezimaltrennzeichen, zum Beispiel 12.5.</value></data>
   <data name="Terraform_Updated" xml:space="preserve"><value>Terraforming-Werte für {0} aktualisiert.</value></data>
   <data name="Inventories_Title" xml:space="preserve"><value>Inventare</value></data>
   <data name="Inventories_Heading" xml:space="preserve"><value>Inventare</value></data>
