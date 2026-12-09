@@ -4,6 +4,31 @@ What changed in each release of PCEdit. Downloads for every version are on the
 [Releases page](https://github.com/Valkerran/PCEdit/releases); the newest is on the
 [latest release](https://github.com/Valkerran/PCEdit/releases/latest) page.
 
+## v1.10.0
+
+- **Opens saves from game 2.206, the Magnetaris update.** PCEdit 1.9.0 refused every save the
+  new game version writes, on every planet, because the game renamed the player's toxicity gauge.
+  2.206 saves now open, edit and save back byte for byte, and saves from older game versions are
+  unchanged. ([#197](https://github.com/Valkerran/PCEdit/issues/197))
+
+- **Fixed: no more bogus Purification level.** Game 2.206 marks planets without purification
+  differently, so the Overview showed a Purification level of about −3.4×10³⁸ on every planet but
+  Toxicity. That row is hidden again where it does not apply.
+  ([#198](https://github.com/Valkerran/PCEdit/issues/198))
+
+- **Edit Magnetaris's Magnetic stabilization level** on the Overview, alongside its other
+  terraforming levels. The label uses the game's own translation in every language.
+  ([#199](https://github.com/Valkerran/PCEdit/issues/199))
+
+- **Readable names for the new items.** The Magnetaris resources, machines, rockets, decorations,
+  spacesuits and the rest of 2.206's new content show their in-game names instead of raw ids.
+  ([#200](https://github.com/Valkerran/PCEdit/issues/200))
+
+Checked on Steam 2.206 saves only; no 2.206 Xbox / PC Game Pass save has been checked yet. The
+Overview's player gauge is still labelled Toxicity while what it measures on Magnetaris is
+confirmed ([#201](https://github.com/Valkerran/PCEdit/issues/201)). Same downloads and size, on
+every platform.
+
 ## v1.9.0
 
 - **PCEdit opens about ten times faster.** The app is now built as one native program instead of
