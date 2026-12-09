@@ -23,12 +23,13 @@ public sealed class PlanetHashTests
         Assert.Equal(expected, PlanetHash.Of(planetId));
     }
 
-    // Every fixture here is a single-planet save (2.103 Prime / 2.102 + 2.103 Humble), so every
-    // placed world object must carry that planet's hash.
+    // Every fixture here is a single-planet save (2.103 Prime / 2.102 + 2.103 Humble / 2.206
+    // Magnetaris), so every placed world object must carry that planet's hash.
     [Theory]
     [InlineData("Standard-2.json")]
     [InlineData("Humble-2.102.json")]
     [InlineData("Humble-2.103.json")]
+    [InlineData("Magnetaris-2.206.json")]
     public void Of_MatchesThePlanetIntOnARealSaveFilesWorldObjects(string fixtureName)
     {
         var path = Path.Combine(AppContext.BaseDirectory, "TestData", fixtureName);

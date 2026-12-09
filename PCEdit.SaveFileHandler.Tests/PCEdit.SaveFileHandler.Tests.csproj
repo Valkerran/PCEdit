@@ -31,6 +31,7 @@
     <None Include="..\PCEdit.SaveFileHandler\mini-save.json" Link="TestData\mini-save.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\PCEdit.SaveFileHandler\Humble-2.102.json" Link="TestData\Humble-2.102.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\PCEdit.SaveFileHandler\Humble-2.103.json" Link="TestData\Humble-2.103.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\PCEdit.SaveFileHandler\Magnetaris-2.206.json" Link="TestData\Magnetaris-2.206.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\PCEdit.SaveFileHandler\Interplanetary-2.102.json" Link="TestData\Interplanetary-2.102.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

@@ -115,6 +115,23 @@ public sealed class PlanetTerraformViewModelTests
         Assert.Equal("7.0", Assert.Single(workspace.Current!.Terraformations).UnitPurificationLevel.ToString());
     }
 
+    // Up to 2.104 the game marked "no purification here" with -1; 2.206 writes float.MinValue.
+    // Either way the row is hidden and the value goes back exactly as written.
+    [Theory]
+    [InlineData("-1.0")]
+    [InlineData("-3.4028234663852887e38")]
+    public void Load_NoPurificationMarker_HidesTheRowAndKeepsItOnApply(string marker)
+    {
+        var (vm, workspace) = Create(Read(Levels.Replace("\"unitPurificationLevel\":7.0", $"\"unitPurificationLevel\":{marker}")));
+
+        vm.OxygenLevel = "2";
+        vm.ApplyCommand.Execute(null);
+
+        Assert.False(vm.HasPurification);
+        Assert.Equal(StatusKind.Success, vm.StatusKind);
+        Assert.Equal(marker, Assert.Single(workspace.Current!.Terraformations).UnitPurificationLevel.ToString());
+    }
+
     // No real save is known to hold a negative level, but one that did must not lock the planet:
     // a negative value is accepted only when it is what the save already holds.
     [Fact]

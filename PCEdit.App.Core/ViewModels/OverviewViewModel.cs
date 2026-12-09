@@ -85,7 +85,7 @@ public sealed partial class OverviewViewModel(
                 player.PlayerGaugeOxygen.Value,
                 player.PlayerGaugeThirst.Value,
                 player.PlayerGaugeHealth.Value,
-                player.PlayerGaugeToxic.Value));
+                (player.PlayerGaugeDamages ?? player.PlayerGaugeToxic)?.Value ?? 0));
         }
     }
 

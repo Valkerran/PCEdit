@@ -8,8 +8,6 @@ namespace PCEdit.App.Core.ViewModels;
 
 public sealed partial class PlanetTerraformViewModel : ObservableObject
 {
-    private const double NotApplicable = -1;
-
     private readonly ISaveFileWorkspace _workspace;
     private readonly IScreenReaderAnnouncer _announcer;
     private readonly ILocalizer _localizer;
@@ -28,7 +26,9 @@ public sealed partial class PlanetTerraformViewModel : ObservableObject
         _localizer = localizer;
         PlanetId = terraformation.PlanetId;
         _saved = terraformation;
-        HasPurification = terraformation.UnitPurificationLevel.Value != NotApplicable;
+        // Any negative value marks "no purification here": -1 up to game 2.104, float.MinValue
+        // from 2.206. A level the player types must be 0 or more, so no real level is lost.
+        HasPurification = terraformation.UnitPurificationLevel.Value >= 0;
 
         OxygenLevel = terraformation.UnitOxygenLevel.ToString();
         HeatLevel = terraformation.UnitHeatLevel.ToString();
@@ -160,7 +160,7 @@ public sealed partial class PlanetTerraformViewModel : ObservableObject
 
     /// <summary>A level is a finite number of 0 or more. A negative one is accepted only when it
     /// is what the save already holds, so a save with such a value does not lock the planet's
-    /// other levels; -1 in particular is how a save marks "no purification" (issue #72).</summary>
+    /// other levels; a negative purification is how a save marks "no purification" (issue #72).</summary>
     private static bool TryParseLevel(string text, GameNumber original, out double level) =>
         NumberInput.TryParseDouble(text, out level) && (level >= 0 || level.Equals(original.Value));
 
