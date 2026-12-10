@@ -78,6 +78,8 @@ Where PCEdit can work out which world something belongs to, it shows it:
   *All worlds*.
 - **Teleport** — each landmark shows the planet it sits on, and the landmark list is trimmed to
   your chosen destination world (tick *Show landmarks from all worlds* to see every one).
+- **Move** — the destination picker has the same **World** filter. It opens on the world the item
+  is already on; under *All worlds* each destination shows its planet.
 
 ### Inventories and saves changed by mods
 
@@ -85,7 +87,7 @@ Where PCEdit can work out which world something belongs to, it shows it:
   setting on the Inventories page chooses: *Automatic* (only on a save with containers that need
   attention), *Grouped* or *One by one*. **Move** on a row asks how many to move.
 - Each container is tagged **Built by you**, **Map** (placed by the developers) or **Wreck**;
-  the **Built by you** filter lists just your own.
+  the **Built by you** filter lists just your own, on the Inventories page and in the Move dialog.
 - A save altered by an inventory-stacking mod can leave containers holding far more than their
   size. PCEdit flags them (an Overview banner, badges, and a **Needs attention** filter), and
   **Repair…** on the Overview trims them back, optionally moving chosen item types into free
