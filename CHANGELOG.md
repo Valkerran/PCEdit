@@ -4,6 +4,18 @@ What changed in each release of PCEdit. Downloads for every version are on the
 [Releases page](https://github.com/Valkerran/PCEdit/releases); the newest is on the
 [latest release](https://github.com/Valkerran/PCEdit/releases/latest) page.
 
+## v1.10.1
+
+- **Security update.** PCEdit is now built on .NET 10.0.16, a .NET security release that fixes
+  23 vulnerabilities. Every PCEdit download carries the .NET runtime inside it, so it takes a new
+  PCEdit build to pick up the runtime's fixes. One of them, CVE-2026-128145, let a specially
+  crafted save file make PCEdit hang at 100% CPU while opening it. There are no changes to what
+  PCEdit does. Updating is recommended on every platform.
+
+- The interface library, Avalonia, is updated to 12.2.1. You should not notice any difference.
+
+Same downloads, about the same size, on Linux, Windows and macOS.
+
 ## v1.10.0
 
 - **Opens saves from game 2.206, the Magnetaris update.** PCEdit 1.9.0 refused every save the
