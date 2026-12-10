@@ -4,6 +4,15 @@ What changed in each release of PCEdit. Downloads for every version are on the
 [Releases page](https://github.com/Valkerran/PCEdit/releases); the newest is on the
 [latest release](https://github.com/Valkerran/PCEdit/releases/latest) page.
 
+## v1.11.1
+
+- **The Move dialog no longer stalls on "All worlds".** On a save with several worlds, choosing
+  *All worlds* could freeze the dialog for a couple of seconds, and typing in its search box was
+  sluggish while it was selected. Both are now instant. Tab and Shift+Tab still step through
+  every destination in the list.
+
+Same downloads, about the same size, on Linux, Windows and macOS.
+
 ## v1.11.0
 
 - **Find the right destination when moving items.** The Move dialog now has the same filters as

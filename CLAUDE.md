@@ -464,9 +464,15 @@ XAML notes:
   origin tag ("Built by you" / "Map" / "Wreck") sits beside the inventory id. The glyphs for both
   live in `App.axaml` (`OverFullGlyph`, `NearLoadLimitGlyph`, `BuiltGlyph`); the `Border.originTag`
   styles live in `Styles/Controls.axaml`, shared with the Move dialog's rows.
-- The Move dialog's destination list is an `ItemsControl` in a `ScrollViewer`, so it does **not**
-  virtualize; its type and World filters usually keep it short. Its chips sit in a `WrapPanel`
-  so longer languages wrap at the 560 px window width.
+- The Move dialog's destination list is an `ItemsControl` with a `VirtualizingStackPanel`, inside
+  the dialog's `ScrollViewer` (the panel virtualizes against its effective viewport, so the outer
+  scroll viewer is fine here). *All worlds* lists 800+ rows on a real multi-world save, and building
+  every row froze the dialog for over 2 s. Tab cannot reach a row that is not built, so the view's
+  code-behind handles Tab / Shift+Tab inside the list itself: it scrolls the next row that has room
+  into view by index, then focuses it. Do not rely on `CacheLength` instead: the panel rebuilds
+  only when the viewport leaves the area it last built, and scrolling to the focused row never does.
+  `MoveDialogFilterTests` pins both. Its chips sit in a `WrapPanel` so longer languages wrap at
+  the 560 px window width.
 - `TextBox` placeholder is `PlaceholderText` (not the obsolete `Watermark`).
 
 ## Localization

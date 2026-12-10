@@ -1,6 +1,8 @@
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
+using Avalonia.Input;
 using Avalonia.VisualTree;
 using Microsoft.Extensions.DependencyInjection;
 using PCEdit.App.Core.Models;
@@ -59,5 +61,57 @@ public sealed class MoveDialogFilterTests
             var world = WorldFilter(window);
             Assert.True(world.IsVisible);
             Assert.False(string.IsNullOrWhiteSpace(AutomationProperties.GetName(world)));
+        });
+
+    private static List<Button> DestinationButtons(Window window) =>
+        window.GetVisualDescendants().OfType<Button>().Where(b => b.Classes.Contains("link")).ToList();
+
+    [AvaloniaFact]
+    public Task AllWorlds_BuildsOnlyTheVisibleRows() =>
+        WithMoveDialog("Interplanetary-2.102.json", (window, vm, ui) =>
+        {
+            vm.SelectedWorld = vm.WorldOptions[0]; // All worlds: 800+ destinations on this save
+            ui.Pump();
+            window.UpdateLayout();
+
+            Assert.True(vm.FilteredOptions.Count > 500);
+            // Building a button per destination froze the dialog for seconds.
+            Assert.InRange(DestinationButtons(window).Count, 1, 100);
+        });
+
+    [AvaloniaFact]
+    public Task TabAndShiftTab_WalkPastTheRowsOnScreen() =>
+        WithMoveDialog("Interplanetary-2.102.json", (window, vm, ui) =>
+        {
+            vm.SelectedWorld = vm.WorldOptions[0];
+            ui.Pump();
+            window.UpdateLayout();
+            var built = DestinationButtons(window);
+            var order = vm.FilteredOptions.Select(o => o.InventoryId).ToList();
+            var lastBuilt = order.IndexOf(((InventoryOptionView)built[^1].DataContext!).InventoryId);
+            built.First(b => b.IsEnabled).Focus();
+
+            int FocusedRow() => window.FocusManager?.GetFocusedElement() is Button { DataContext: InventoryOptionView o }
+                ? order.IndexOf(o.InventoryId)
+                : -1;
+            void Press(RawInputModifiers modifiers)
+            {
+                window.KeyPress(Key.Tab, modifiers, PhysicalKey.Tab, null);
+                ui.Pump();
+                window.UpdateLayout();
+            }
+
+            for (var i = 0; i < 150; i++)
+            {
+                Press(RawInputModifiers.None);
+            }
+
+            var down = FocusedRow();
+            // The default Tab left the list at the last row built, back to the search box.
+            Assert.True(down > lastBuilt + 100, $"Tab reached row {down}; row {lastBuilt} was the last built at first.");
+
+            Press(RawInputModifiers.Shift);
+            var up = FocusedRow();
+            Assert.InRange(up, 0, down - 1);
         });
 }
