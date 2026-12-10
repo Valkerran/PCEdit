@@ -215,3 +215,10 @@ jobs:
               echo "::error file=Directory.Build.props::<VersionPrefix> $v is behind the latest release tag v$latest"; exit 1
             fi
           fi
+
+      # Native AOT compiles the runtime into the executable, so the SDK pin decides which runtime
+      # security fixes ship. The runtime is not in any lock file, so Dependabot cannot see a
+      # security release; this reads Microsoft's release metadata. Release runs this workflow
+      # first, so a superseded SDK also blocks a release.
+      - name: global.json SDK has every .NET security release
+        run: python3 tools/ci/check_sdk_security.py
