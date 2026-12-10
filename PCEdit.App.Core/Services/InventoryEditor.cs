@@ -112,21 +112,32 @@ public sealed class InventoryEditor(
         var sourceInventoryId = FindOwningInventory(save, worldObjectId)?.Id;
         var containersByInventoryId = BuildContainerLookup(save);
         var worldObjectsById = IndexWorldObjects(save);
+        var wreckIds = ContainerOrigins.WreckIds(save);
 
         return save.Inventories
             .Where(inventory => inventory.Id != sourceInventoryId)
             .Select(inventory =>
             {
-                var (label, kind, _) = DescribeInventory(save, inventory.Id, containersByInventoryId);
+                var (label, kind, planetId) = DescribeInventory(save, inventory.Id, containersByInventoryId);
+                var container = containersByInventoryId.GetValueOrDefault(inventory.Id);
                 return new InventoryOptionView(
                     inventory.Id,
                     label,
                     InventoryContents.HeldIds(inventory, worldObjectsById).Count,
                     inventory.Size,
                     kind,
-                    containersByInventoryId.TryGetValue(inventory.Id, out var container) ? container.Id : null);
+                    container?.Id,
+                    planetId,
+                    container is null ? ContainerOrigin.Unknown : ContainerOrigins.Of(container, wreckIds));
             })
             .ToList();
+    }
+
+    public string? GetSourcePlanetId(int worldObjectId)
+    {
+        var save = RequireCurrent();
+        var source = FindOwningInventory(save, worldObjectId);
+        return source is null ? null : DescribeInventory(save, source.Id, BuildContainerLookup(save)).PlanetId;
     }
 
     public MoveItemResult TryMoveItem(int worldObjectId, int destinationInventoryId) =>

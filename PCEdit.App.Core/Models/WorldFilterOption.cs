@@ -13,6 +13,25 @@ public sealed record WorldFilterOption(string? PlanetId, string Label, bool IsAl
 
     public static WorldFilterOption ForPlanet(string planetId) => new(planetId, planetId, false);
 
+    /// <summary>The picker's entries for things on these worlds: "all worlds", each world in name
+    /// order, then "unknown world" when anything has none.</summary>
+    public static List<WorldFilterOption> ListFor(IEnumerable<string?> planetIds, string allLabel, string unknownLabel)
+    {
+        var ids = planetIds.ToList();
+        var options = new List<WorldFilterOption> { All(allLabel) };
+        options.AddRange(ids
+            .OfType<string>()
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(id => id, StringComparer.OrdinalIgnoreCase)
+            .Select(ForPlanet));
+        if (ids.Any(id => id is null))
+        {
+            options.Add(Unknown(unknownLabel));
+        }
+
+        return options;
+    }
+
     /// <summary>Whether <paramref name="other"/> picks the same worlds. The label is left out: it is
     /// translated, so the same choice rebuilt after a language change has a different one.</summary>
     public bool PicksSameWorldsAs(WorldFilterOption? other) =>

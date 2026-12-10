@@ -188,6 +188,10 @@
   <data name="SelectInv_None" xml:space="preserve"><value>沒有其他可用庫存。</value></data>
   <data name="SelectInv_MoveIncomplete" xml:space="preserve"><value>無法完成移動。</value></data>
   <data name="SelectInv_Moved" xml:space="preserve"><value>物品已移動到 {0}。</value></data>
+  <data name="SelectInv_NoMatch" xml:space="preserve"><value>沒有符合篩選條件的目標。</value></data>
+  <data name="SelectInv_OptionA11y" xml:space="preserve"><value>{0}，{1}</value></data>
+  <data name="SelectInv_OptionNoRoomA11y" xml:space="preserve"><value>{0}，可容納 {1}，{2}</value></data>
+  <data name="SelectInv_OptionTagA11y" xml:space="preserve"><value>{0}，{1}</value></data>
   <data name="Inventories_LogisticsSummary" xml:space="preserve"><value>需求 {0} · 供應 {1} · 優先順序 {2}</value></data>
   <data name="Inventories_EditLogistics" xml:space="preserve"><value>需求與供應…</value></data>
   <data name="Inventories_EditLogisticsA11y" xml:space="preserve"><value>編輯 {0} 的需求與供應群組</value></data>

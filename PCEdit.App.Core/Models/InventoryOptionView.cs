@@ -8,7 +8,9 @@ public sealed record InventoryOptionView(
     int Count,
     int Size,
     InventoryKind Kind = InventoryKind.Other,
-    int? ContainerWorldObjectId = null)
+    int? ContainerWorldObjectId = null,
+    string? PlanetId = null,
+    ContainerOrigin Origin = ContainerOrigin.Unknown)
 {
     public bool IsFull => Count >= Size;
 
@@ -23,11 +25,18 @@ public sealed record InventoryOptionView(
 
     public string CapacityLabel => $"{Count}/{Size}";
 
-    /// <summary>Accessible name for the destination button, including why it is disabled. Full
-    /// inventories are not offered at all, so the reason is always the room left.</summary>
-    public string AccessibleLabel => HasRoom
-        ? $"{Label}, {CapacityLabel}"
-        : $"{Label}, room for {Free}, {CapacityLabel}";
+    public bool IsBuilt => Origin == ContainerOrigin.Built;
+
+    public bool IsMapPlaced => Origin == ContainerOrigin.Map;
+
+    public bool IsWreck => Origin == ContainerOrigin.Wreck;
+
+    /// <summary>Whether the row shows <see cref="PlanetId"/>: set by the dialog when it lists every world.</summary>
+    public bool ShowPlanet { get; init; }
+
+    /// <summary>The destination button's accessible name, localized by the dialog; it includes the
+    /// room left when there is not enough, as the button is then disabled.</summary>
+    public string AccessibleName { get; init; } = string.Empty;
 
     /// <summary>Whether the destination shows its inventory id under its label - as on the
     /// Inventories page, not for an unowned inventory whose label already is "Inventory #N".</summary>

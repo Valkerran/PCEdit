@@ -98,6 +98,13 @@ public static class LocKeys
 
     public const string SelectInv_MoveIncomplete = "SelectInv_MoveIncomplete";
     public const string SelectInv_Moved = "SelectInv_Moved";
+    public const string SelectInv_NoMatch = "SelectInv_NoMatch";
+    public const string SelectInv_OptionA11y = "SelectInv_OptionA11y";
+    public const string SelectInv_OptionNoRoomA11y = "SelectInv_OptionNoRoomA11y";
+    public const string SelectInv_OptionTagA11y = "SelectInv_OptionTagA11y";
+    public const string Inventories_OriginBuilt = "Inventories_OriginBuilt";
+    public const string Inventories_OriginMap = "Inventories_OriginMap";
+    public const string Inventories_OriginWreck = "Inventories_OriginWreck";
 
     public const string Inventories_LogisticsSummary = "Inventories_LogisticsSummary";
     public const string Logistics_Everything = "Logistics_Everything";

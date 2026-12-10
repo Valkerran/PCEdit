@@ -8,6 +8,9 @@ public interface IInventoryEditor
 
     List<InventoryOptionView> GetDestinationOptions(int worldObjectId);
 
+    /// <summary>The world of the inventory holding the item, or null when it has none.</summary>
+    string? GetSourcePlanetId(int worldObjectId);
+
     MoveItemResult TryMoveItem(int worldObjectId, int destinationInventoryId);
 
     /// <summary>

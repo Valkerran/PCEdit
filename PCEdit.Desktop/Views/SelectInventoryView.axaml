@@ -54,7 +54,7 @@
                                     IsEnabled="{Binding HasRoom}"
                                     Command="{Binding #Root.DataContext.SelectCommand}"
                                     CommandParameter="{Binding}"
-                                    AutomationProperties.Name="{Binding AccessibleLabel}">
+                                    AutomationProperties.Name="{Binding AccessibleName}">
                                 <Grid ColumnDefinitions="*,Auto">
                                     <StackPanel Grid.Column="0">
                                         <TextBlock Text="{Binding Label}" />
