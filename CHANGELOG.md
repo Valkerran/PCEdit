@@ -4,6 +4,20 @@ What changed in each release of PCEdit. Downloads for every version are on the
 [Releases page](https://github.com/Valkerran/PCEdit/releases); the newest is on the
 [latest release](https://github.com/Valkerran/PCEdit/releases/latest) page.
 
+## v1.11.0
+
+- **Find the right destination when moving items.** The Move dialog now has the same filters as
+  the Inventories page: show only players, equipment, containers or what you built, and, on a
+  save with more than one world, pick the world. It opens on the world the item is already on.
+  Each destination shows whether you built it (or whether it came with the map or a wreck), and
+  its planet when every world is listed. The dialog is a little wider to make room for them.
+  ([#208](https://github.com/Valkerran/PCEdit/issues/208))
+
+- Screen readers now read each destination in the Move dialog in your chosen language, including
+  its origin and planet; part of it used to be English whatever the language.
+
+Same downloads, about the same size, on Linux, Windows and macOS.
+
 ## v1.10.1
 
 - **Security update.** PCEdit is now built on .NET 10.0.16, a .NET security release that fixes
