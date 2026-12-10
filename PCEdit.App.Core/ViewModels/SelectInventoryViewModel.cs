@@ -32,12 +32,32 @@ public sealed partial class SelectInventoryViewModel(
 
     public ObservableCollection<InventoryOptionView> Options { get; } = [];
 
+    /// <summary>The type chip (as on the Inventories page). <see cref="InventoryFilter.NeedsAttention"/>
+    /// is never offered here - full destinations are not listed - and would act as All.</summary>
+    [ObservableProperty]
+    private InventoryFilter _filter = InventoryFilter.All;
+
+    public ObservableCollection<WorldFilterOption> WorldOptions { get; } = [];
+
+    [ObservableProperty]
+    private WorldFilterOption? _selectedWorld;
+
+    /// <summary>Only on a save with more than one world, as on the Inventories page.</summary>
+    public bool ShowWorldFilter => WorldOptions.Count(o => o.PlanetId is not null) > 1;
+
+    /// <summary>Rows name their planet while every world is listed.</summary>
+    public bool ShowWorldCaption => ShowWorldFilter && SelectedWorld is { IsAll: true };
+
+    /// <summary>Some destination has room, but the search and filters hide them all.</summary>
+    public bool IsFilteredEmpty => Offered.Any() && FilteredOptions.Count == 0;
+
     /// <summary>Options narrowed by <see cref="Query"/> (a real save has hundreds of destinations):
-    /// by name, or by id with the same rule as the Inventories page. Each carries the room the
-    /// chosen <see cref="Quantity"/> needs, which decides whether it can be picked.</summary>
+    /// by name, or by id with the same rule as the Inventories page, then by type and world. Each
+    /// carries the room the chosen <see cref="Quantity"/> needs, which decides whether it can be picked.</summary>
     public IReadOnlyList<InventoryOptionView> FilteredOptions => Offered
-        .Where(o => o.Matches(Query))
-        .Select(o => o with { RequiredRoom = Quantity })
+        .Where(o => o.Matches(Query) && PassesType(o) && (SelectedWorld?.Accepts(o.PlanetId) ?? true))
+        .Select(o => o with { RequiredRoom = Quantity, ShowPlanet = ShowWorldCaption })
+        .Select(o => o with { AccessibleName = NameOf(o) })
         .ToList();
 
     /// <summary>True when no other inventory has a free slot - not merely when a search hides them.</summary>
@@ -48,7 +68,55 @@ public sealed partial class SelectInventoryViewModel(
     // lowering the quantity makes it usable.
     private IEnumerable<InventoryOptionView> Offered => Options.Where(o => !o.IsFull);
 
-    partial void OnQueryChanged(string value) => OnPropertyChanged(nameof(FilteredOptions));
+    private bool PassesType(InventoryOptionView option) => Filter switch
+    {
+        InventoryFilter.Players => option.Kind == InventoryKind.PlayerInventory,
+        InventoryFilter.Equipment => option.Kind == InventoryKind.Equipment,
+        InventoryFilter.Containers => option.Kind == InventoryKind.Container,
+        InventoryFilter.BuiltByYou => option.IsBuilt,
+        _ => true,
+    };
+
+    /// <summary>The destination button's accessible name: label and capacity (with the room left
+    /// when too small), then its origin and its planet when the row shows them.</summary>
+    private string NameOf(InventoryOptionView option)
+    {
+        var name = option.HasRoom
+            ? _localizer.Format(LocKeys.SelectInv_OptionA11y, option.Label, option.CapacityLabel)
+            : _localizer.Format(LocKeys.SelectInv_OptionNoRoomA11y, option.Label, option.Free, option.CapacityLabel);
+        if (OriginWord(option.Origin) is { } origin)
+        {
+            name = _localizer.Format(LocKeys.SelectInv_OptionTagA11y, name, origin);
+        }
+
+        if (option.ShowPlanet && option.PlanetId is not null)
+        {
+            name = _localizer.Format(LocKeys.SelectInv_OptionTagA11y, name, option.PlanetId);
+        }
+
+        return name;
+    }
+
+    private string? OriginWord(ContainerOrigin origin) => origin switch
+    {
+        ContainerOrigin.Built => _localizer[LocKeys.Inventories_OriginBuilt],
+        ContainerOrigin.Map => _localizer[LocKeys.Inventories_OriginMap],
+        ContainerOrigin.Wreck => _localizer[LocKeys.Inventories_OriginWreck],
+        _ => null,
+    };
+
+    private void RefreshList()
+    {
+        OnPropertyChanged(nameof(FilteredOptions));
+        OnPropertyChanged(nameof(IsFilteredEmpty));
+        OnPropertyChanged(nameof(ShowWorldCaption));
+    }
+
+    partial void OnQueryChanged(string value) => RefreshList();
+
+    partial void OnFilterChanged(InventoryFilter value) => RefreshList();
+
+    partial void OnSelectedWorldChanged(WorldFilterOption? value) => RefreshList();
 
     /// <summary>Whether there is a quantity to choose: a lone item just moves.</summary>
     public bool IsStack => MaxQuantity > 1;
@@ -68,7 +136,7 @@ public sealed partial class SelectInventoryViewModel(
             return;
         }
 
-        OnPropertyChanged(nameof(FilteredOptions));
+        RefreshList();
     }
 
     [RelayCommand]
@@ -92,8 +160,29 @@ public sealed partial class SelectInventoryViewModel(
             Options.Add(option);
         }
 
-        OnPropertyChanged(nameof(FilteredOptions));
+        LoadWorlds();
         OnPropertyChanged(nameof(HasNoDestinations));
+        RefreshList();
+    }
+
+    /// <summary>The worlds of the offered destinations, opening on the source's own world - most
+    /// moves stay on one planet - or on all of them when it has none or the save has one world.</summary>
+    private void LoadWorlds()
+    {
+        WorldOptions.Clear();
+        foreach (var option in WorldFilterOption.ListFor(
+                     Offered.Select(o => o.PlanetId),
+                     _localizer[LocKeys.Inventories_WorldAll],
+                     _localizer[LocKeys.Inventories_WorldUnknown]))
+        {
+            WorldOptions.Add(option);
+        }
+
+        var source = _inventoryEditor.GetSourcePlanetId(_stack[0]);
+        SelectedWorld = (ShowWorldFilter && source is not null
+            ? WorldOptions.FirstOrDefault(o => o.PlanetId is not null && o.Accepts(source))
+            : null) ?? WorldOptions[0];
+        OnPropertyChanged(nameof(ShowWorldFilter));
     }
 
     [RelayCommand]

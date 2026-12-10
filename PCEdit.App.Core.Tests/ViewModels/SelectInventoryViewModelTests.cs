@@ -1,4 +1,5 @@
 using PCEdit.App.Core.Localization;
+using PCEdit.App.Core.Models;
 using PCEdit.App.Core.Services;
 using PCEdit.App.Core.Tests.Fakes;
 using PCEdit.App.Core.Tests.Fixtures;
@@ -17,10 +18,11 @@ public sealed class SelectInventoryViewModelTests
     // Alice's inventory (10) holds 200 and 201: as a stack, both of them.
     private static (SelectInventoryViewModel Vm, SaveFileWorkspace Workspace, FakeScreenReaderAnnouncer Announcer) CreateFor(
         int[] stack,
-        Action<PCEdit.SaveFileHandler.Models.PlanetCrafterSaveFile>? adjust = null)
+        Action<PCEdit.SaveFileHandler.Models.PlanetCrafterSaveFile>? adjust = null,
+        Func<PCEdit.SaveFileHandler.Models.PlanetCrafterSaveFile>? create = null)
     {
         var store = new FakeSaveFileStore();
-        var save = WorkspaceFixtures.Create();
+        var save = (create ?? WorkspaceFixtures.Create)();
         adjust?.Invoke(save);
         store.Seed(Path, save);
         var localizer = new Localizer();
@@ -36,6 +38,152 @@ public sealed class SelectInventoryViewModelTests
 
     private static int[] Shown(SelectInventoryViewModel vm) =>
         vm.FilteredOptions.Select(o => o.InventoryId).OrderBy(id => id).ToArray();
+
+    private static SelectInventoryViewModel MultiWorldFor(int item) =>
+        CreateFor([item], create: WorkspaceFixtures.CreateMultiWorld).Vm;
+
+    private static void AddBuiltCrate(PCEdit.SaveFileHandler.Models.PlanetCrafterSaveFile save)
+    {
+        save.WorldObjects.Add(new PCEdit.SaveFileHandler.Models.WorldObject { Id = 205_000_000, GId = "Container1", LinkedInventoryId = 40 });
+        save.Inventories.Add(new PCEdit.SaveFileHandler.Models.Inventory { Id = 40, WorldObjectIds = "", Size = 5 });
+    }
+
+    [Fact]
+    public void ContainersChip_KeepsOnlyContainers()
+    {
+        var vm = CreateForItem200();
+        vm.Filter = InventoryFilter.Containers;
+        Assert.Equal([30], Shown(vm));
+    }
+
+    [Fact]
+    public void PlayersAndEquipmentChips_KeepTheirKind()
+    {
+        var vm = CreateForItem200();
+        vm.Filter = InventoryFilter.Players;
+        Assert.Equal([20], Shown(vm));
+        vm.Filter = InventoryFilter.Equipment;
+        Assert.Equal([11, 21], Shown(vm));
+    }
+
+    [Fact]
+    public void BuiltChip_KeepsOnlyWhatThePlayerBuilt()
+    {
+        var vm = CreateFor([200], AddBuiltCrate).Vm;
+        vm.Filter = InventoryFilter.BuiltByYou;
+        Assert.Equal([40], Shown(vm));
+    }
+
+    [Fact]
+    public void MultiWorld_OpensOnTheSourcesWorld()
+    {
+        var vm = MultiWorldFor(200); // Alice's inventory, on Prime
+
+        Assert.True(vm.ShowWorldFilter);
+        Assert.Equal("Prime", vm.SelectedWorld!.PlanetId);
+        Assert.Equal([11], Shown(vm));
+        Assert.False(vm.ShowWorldCaption);
+    }
+
+    [Fact]
+    public void AllWorlds_ShowsEveryDestination_WithItsPlanet()
+    {
+        var vm = MultiWorldFor(200);
+
+        vm.SelectedWorld = vm.WorldOptions.Single(o => o.IsAll);
+
+        Assert.Equal([11, 20, 21, 30, 99], Shown(vm));
+        Assert.True(vm.ShowWorldCaption);
+        Assert.All(vm.FilteredOptions, o => Assert.True(o.ShowPlanet));
+    }
+
+    [Fact]
+    public void SourceWithNoWorld_OpensOnAllWorlds()
+    {
+        var vm = CreateFor([200], create: () =>
+        {
+            var save = WorkspaceFixtures.CreateMultiWorld();
+            // Item 200 now sits in the orphan inventory 99, which has no world.
+            var alice = save.Inventories.FindIndex(i => i.Id == 10);
+            save.Inventories[alice] = save.Inventories[alice] with { WorldObjectIds = "201" };
+            var orphan = save.Inventories.FindIndex(i => i.Id == 99);
+            save.Inventories[orphan] = save.Inventories[orphan] with { WorldObjectIds = "200", Size = 3 };
+            return save;
+        }).Vm;
+
+        Assert.True(vm.SelectedWorld!.IsAll);
+    }
+
+    [Fact]
+    public void SingleWorldSave_HidesTheWorldFilter_AndShowsEverything()
+    {
+        var vm = CreateForItem200();
+
+        Assert.False(vm.ShowWorldFilter);
+        Assert.False(vm.ShowWorldCaption);
+        Assert.Equal([11, 20, 21, 30, 99], Shown(vm));
+    }
+
+    [Fact]
+    public void FiltersHidingEverything_SayNoMatch_NotNoDestinations()
+    {
+        var vm = CreateForItem200();
+
+        vm.Filter = InventoryFilter.BuiltByYou; // the fixture has nothing built
+
+        Assert.Empty(vm.FilteredOptions);
+        Assert.True(vm.IsFilteredEmpty);
+        Assert.False(vm.HasNoDestinations);
+    }
+
+    [Fact]
+    public void FiltersCombineWithSearch()
+    {
+        var vm = CreateForItem200();
+        vm.Filter = InventoryFilter.Equipment;
+        vm.Query = "bob";
+        Assert.Equal([21], Shown(vm));
+    }
+
+    [Fact]
+    public void Quantity_StillDisablesRows_UnderAFilter()
+    {
+        var (vm, _, _) = CreateFor([200, 201]);
+        vm.Filter = InventoryFilter.Equipment; // 11 and 21, two free slots each
+
+        vm.Quantity = 2;
+        Assert.All(vm.FilteredOptions, o => Assert.True(o.HasRoom));
+
+        vm.Filter = InventoryFilter.All;
+        Assert.False(vm.FilteredOptions.Single(o => o.InventoryId == 99).HasRoom); // one slot
+    }
+
+    [Fact]
+    public void RowName_NamesThePlanet_WhenEveryWorldIsListed()
+    {
+        var vm = MultiWorldFor(200);
+        vm.SelectedWorld = vm.WorldOptions.Single(o => o.IsAll);
+
+        var bob = vm.FilteredOptions.Single(o => o.InventoryId == 20);
+
+        Assert.Equal("Bob's Inventory, 0/1, Aqualis", bob.AccessibleName);
+    }
+
+    [Fact]
+    public void RowName_NamesTheOrigin_AndTheRoomLeft_WhenTooSmall()
+    {
+        var (vm, _, _) = CreateFor([200, 201], save =>
+        {
+            AddBuiltCrate(save);
+            var crate = save.Inventories.FindIndex(i => i.Id == 40);
+            save.Inventories[crate] = save.Inventories[crate] with { Size = 1 };
+        });
+        vm.Quantity = 2;
+
+        var crate = vm.FilteredOptions.Single(o => o.InventoryId == 40);
+
+        Assert.EndsWith(", room for 1, 0/1, Built by you", crate.AccessibleName);
+    }
 
     [Fact]
     public void EmptyQuery_ShowsEveryDestination()

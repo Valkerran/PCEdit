@@ -25,9 +25,15 @@ public sealed class InventoryEditorTests
     private static (InventoryEditor Editor, SaveFileWorkspace Workspace) CreateLoadedEditor(
         Action<PCEdit.SaveFileHandler.Models.PlanetCrafterSaveFile> damage)
     {
-        var store = new FakeSaveFileStore();
         var save = WorkspaceFixtures.Create();
         damage(save);
+        return CreateLoadedEditor(save);
+    }
+
+    private static (InventoryEditor Editor, SaveFileWorkspace Workspace) CreateLoadedEditor(
+        PCEdit.SaveFileHandler.Models.PlanetCrafterSaveFile save)
+    {
+        var store = new FakeSaveFileStore();
         store.Seed(Path, save);
         var localizer = new Localizer();
         var workspace = new SaveFileWorkspace(store, new FakeScreenReaderAnnouncer(), localizer, new FakeSaveBackupService());
@@ -522,6 +528,43 @@ public sealed class InventoryEditorTests
         Assert.Equal(ContainerOrigin.Map, origin[41]);
         Assert.Equal(ContainerOrigin.Wreck, origin[42]);
         Assert.Equal(ContainerOrigin.Unknown, origin[10]); // a player's backpack has no placed owner
+    }
+
+    [Fact]
+    public void GetDestinationOptions_CarriesEachDestinationsWorld()
+    {
+        var (editor, _) = CreateLoadedEditor(WorkspaceFixtures.CreateMultiWorld());
+
+        var world = editor.GetDestinationOptions(200).ToDictionary(o => o.InventoryId, o => o.PlanetId);
+
+        Assert.Equal("Prime", world[11]);   // Alice's equipment
+        Assert.Equal("Aqualis", world[20]); // Bob's inventory
+        Assert.Equal("Aqualis", world[30]); // the container placed on Aqualis
+        Assert.Null(world[99]);             // orphan
+    }
+
+    [Fact]
+    public void GetDestinationOptions_TagsWhereEachContainerCameFrom()
+    {
+        var (editor, _) = CreateLoadedEditor(save =>
+        {
+            save.WorldObjects.Add(new PCEdit.SaveFileHandler.Models.WorldObject { Id = 205_000_000, GId = "Container1", LinkedInventoryId = 40 });
+            save.Inventories.Add(new PCEdit.SaveFileHandler.Models.Inventory { Id = 40, WorldObjectIds = "", Size = 5 });
+        });
+
+        var origin = editor.GetDestinationOptions(200).ToDictionary(o => o.InventoryId, o => o.Origin);
+
+        Assert.Equal(ContainerOrigin.Built, origin[40]);
+        Assert.Equal(ContainerOrigin.Unknown, origin[11]);
+    }
+
+    [Fact]
+    public void GetSourcePlanetId_IsTheWorldOfTheInventoryHoldingTheItem()
+    {
+        var (editor, _) = CreateLoadedEditor(WorkspaceFixtures.CreateMultiWorld());
+
+        Assert.Equal("Prime", editor.GetSourcePlanetId(200));   // in Alice's inventory
+        Assert.Equal("Aqualis", editor.GetSourcePlanetId(202)); // in the Aqualis container
     }
 
     [Fact]

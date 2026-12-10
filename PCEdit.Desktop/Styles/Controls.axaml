@@ -104,6 +104,28 @@
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
+    <!-- Origin tags (issue #64). "Built by you" stands out in the brand colour; the others stay
+         neutral. Later styles win, so the built variant follows the base tag. -->
+    <Style Selector="Border.originTag">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBadge}" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="6,1" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.originTag TextBlock">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Border.originTag.built">
+        <Setter Property="Background" Value="{DynamicResource BrandFill}" />
+    </Style>
+    <Style Selector="Border.originTag.built TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource TextOnBrand}" />
+    </Style>
+    <Style Selector="Border.originTag.built PathIcon">
+        <Setter Property="Foreground" Value="{DynamicResource TextOnBrand}" />
+    </Style>
+
     <Style Selector="Border.divider">
         <Setter Property="Background" Value="{DynamicResource Divider}" />
         <Setter Property="Height" Value="1" />

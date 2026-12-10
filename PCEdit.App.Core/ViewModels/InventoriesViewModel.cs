@@ -123,21 +123,12 @@ public sealed partial class InventoriesViewModel(
     {
         var previous = SelectedWorld;
         WorldOptions.Clear();
-        WorldOptions.Add(WorldFilterOption.All(_localizer[LocKeys.Inventories_WorldAll]));
-
-        foreach (var planetId in _allGroups
-                     .Select(g => g.PlanetId)
-                     .Where(id => id is not null)
-                     .Select(id => id!)
-                     .Distinct(StringComparer.OrdinalIgnoreCase)
-                     .OrderBy(id => id, StringComparer.OrdinalIgnoreCase))
+        foreach (var option in WorldFilterOption.ListFor(
+                     _allGroups.Select(g => g.PlanetId),
+                     _localizer[LocKeys.Inventories_WorldAll],
+                     _localizer[LocKeys.Inventories_WorldUnknown]))
         {
-            WorldOptions.Add(WorldFilterOption.ForPlanet(planetId));
-        }
-
-        if (_allGroups.Any(g => g.PlanetId is null))
-        {
-            WorldOptions.Add(WorldFilterOption.Unknown(_localizer[LocKeys.Inventories_WorldUnknown]));
+            WorldOptions.Add(option);
         }
 
         Reselect(previous);

@@ -8,6 +8,12 @@
              x:DataType="vm:SelectInventoryViewModel"
              x:Name="Root">
 
+    <UserControl.Styles>
+        <Style Selector="RadioButton.chip">
+            <Setter Property="Margin" Value="0,0,8,4" />
+        </Style>
+    </UserControl.Styles>
+
     <DockPanel Margin="20">
         <StackPanel DockPanel.Dock="Top" Spacing="10" Margin="0,0,0,12">
             <StackPanel Orientation="Horizontal" Spacing="10">
@@ -16,6 +22,29 @@
             </StackPanel>
             <TextBox Text="{Binding Query, Mode=TwoWay}" PlaceholderText="{m:Loc SelectInv_Search}"
                      AutomationProperties.Name="{m:Loc SelectInv_Search}" />
+            <!-- Type and world filters, as on the Inventories page (#208). No "Needs attention"
+                 chip: full destinations are never offered. Wraps for longer languages. -->
+            <WrapPanel AutomationProperties.Name="{m:Loc Inventories_FilterA11y}">
+                <RadioButton Classes="chip" GroupName="moveFilter" Content="{m:Loc Inventories_FilterAll}"
+                             IsChecked="{Binding Filter, Converter={StaticResource EnumIs}, ConverterParameter=All, Mode=TwoWay}" />
+                <RadioButton Classes="chip" GroupName="moveFilter" Content="{m:Loc Inventories_FilterPlayers}"
+                             IsChecked="{Binding Filter, Converter={StaticResource EnumIs}, ConverterParameter=Players, Mode=TwoWay}" />
+                <RadioButton Classes="chip" GroupName="moveFilter" Content="{m:Loc Inventories_FilterEquipment}"
+                             IsChecked="{Binding Filter, Converter={StaticResource EnumIs}, ConverterParameter=Equipment, Mode=TwoWay}" />
+                <RadioButton Classes="chip" GroupName="moveFilter" Content="{m:Loc Inventories_FilterContainers}"
+                             IsChecked="{Binding Filter, Converter={StaticResource EnumIs}, ConverterParameter=Containers, Mode=TwoWay}" />
+                <RadioButton Classes="chip" GroupName="moveFilter" Content="{m:Loc Inventories_FilterBuilt}"
+                             IsChecked="{Binding Filter, Converter={StaticResource EnumIs}, ConverterParameter=BuiltByYou, Mode=TwoWay}" />
+            </WrapPanel>
+            <ComboBox x:Name="WorldFilter" ItemsSource="{Binding WorldOptions}" SelectedItem="{Binding SelectedWorld}"
+                      IsVisible="{Binding ShowWorldFilter}" HorizontalAlignment="Left" MinWidth="200"
+                      AutomationProperties.Name="{m:Loc Inventories_FilterWorldA11y}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="models:WorldFilterOption">
+                        <TextBlock Text="{Binding Label}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
             <!-- Moving part of a stack (issue #64): only shown when there is more than one item.
                  Destinations without room for the chosen quantity are disabled below. -->
             <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding IsStack}">
@@ -47,6 +76,8 @@
             <StackPanel Spacing="8">
                 <TextBlock Text="{m:Loc SelectInv_None}" Classes="caption" HorizontalAlignment="Center"
                            IsVisible="{Binding HasNoDestinations}" />
+                <TextBlock Text="{m:Loc SelectInv_NoMatch}" Classes="caption" HorizontalAlignment="Center"
+                           IsVisible="{Binding IsFilteredEmpty}" />
                 <ItemsControl ItemsSource="{Binding FilteredOptions}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="models:InventoryOptionView">
@@ -54,15 +85,34 @@
                                     IsEnabled="{Binding HasRoom}"
                                     Command="{Binding #Root.DataContext.SelectCommand}"
                                     CommandParameter="{Binding}"
-                                    AutomationProperties.Name="{Binding AccessibleLabel}">
+                                    AutomationProperties.Name="{Binding AccessibleName}">
                                 <Grid ColumnDefinitions="*,Auto">
                                     <StackPanel Grid.Column="0">
                                         <TextBlock Text="{Binding Label}" />
                                         <!-- The inventory id (issue #3), as on the Inventories page:
                                              destinations with the same name are otherwise identical. -->
-                                        <TextBlock Classes="caption"
-                                                   Text="{m:LocFormat Key=Inv_Fallback, Arg={Binding InventoryId}}"
-                                                   IsVisible="{Binding ShowInventoryIdCaption}" />
+                                        <!-- The origin tag and, while every world is listed, the planet
+                                             (#208). The button's accessible name already speaks both. -->
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock Classes="caption" VerticalAlignment="Center"
+                                                       Text="{m:LocFormat Key=Inv_Fallback, Arg={Binding InventoryId}}"
+                                                       IsVisible="{Binding ShowInventoryIdCaption}" />
+                                            <Border Classes="originTag built" IsVisible="{Binding IsBuilt}">
+                                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                                    <PathIcon Width="10" Height="10" Data="{StaticResource BuiltGlyph}"
+                                                              AutomationProperties.AccessibilityView="Raw" />
+                                                    <TextBlock Text="{m:Loc Inventories_OriginBuilt}" />
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Classes="originTag" IsVisible="{Binding IsMapPlaced}">
+                                                <TextBlock Text="{m:Loc Inventories_OriginMap}" />
+                                            </Border>
+                                            <Border Classes="originTag" IsVisible="{Binding IsWreck}">
+                                                <TextBlock Text="{m:Loc Inventories_OriginWreck}" />
+                                            </Border>
+                                            <TextBlock Classes="caption" VerticalAlignment="Center"
+                                                       Text="{Binding PlanetId}" IsVisible="{Binding ShowPlanet}" />
+                                        </StackPanel>
                                     </StackPanel>
                                     <TextBlock Grid.Column="1" Text="{Binding CapacityLabel}" Classes="caption"
                                                VerticalAlignment="Center" />
