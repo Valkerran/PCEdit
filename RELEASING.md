@@ -35,6 +35,10 @@ Rules the pipelines enforce:
   is *behind* the newest `vX.Y.Z` tag. It warns (does not fail) once `<VersionPrefix>` has
   caught up to the latest release tag — that warning is the reminder to bump before the next
   release.
+- **CI** (`version-guard` job) also fails while `global.json` pins an SDK that a later .NET
+  security release has superseded (`tools/ci/check_sdk_security.py`). Native AOT ships the
+  runtime inside the executable, so move to the SDK it names, run
+  `dotnet restore PCEdit.slnx --force-evaluate`, and commit the lock files before releasing.
 - **Release** refuses to build if a pushed tag `vX.Y.Z` disagrees with `<VersionPrefix>`, or if
   a manual run targets a version whose tag already exists, or if a manual run is not on `main`.
   Every release commit must already be merged into `main`. Tag and manual releases share a

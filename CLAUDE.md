@@ -118,7 +118,10 @@ deploy/build-macos.sh osx-arm64   # macOS .app zip   (osx-x64 | osx-arm64)
 `dotnet build PCEdit.slnx` builds everything. `global.json` pins the SDK **exactly** (`rollForward: disable`):
 the SDK version decides the `Microsoft.NET.ILLink.Tasks` / ILCompiler packages the lock files record
 (Native AOT, #182), so a floating SDK broke locked restore on every new patch. Dependabot proposes SDK
-bumps; run `dotnet restore PCEdit.slnx` on that PR and commit the updated lock files.
+bumps; run `dotnet restore PCEdit.slnx` on that PR and commit the updated lock files. The pin also decides
+which runtime security fixes ship, since AOT compiles the runtime in, and the runtime is in no lock file, so
+Dependabot raises no alert for it: `version-guard` runs `tools/ci/check_sdk_security.py`, which fails while a
+newer .NET security release exists for the pinned channel (and so blocks a release too).
 
 **NuGet lock files**: every project commits a `packages.lock.json`, and restore is locked
 wherever `CI=true` (`Directory.Build.props`), so CI fails with `NU1004` if the graph drifts.
@@ -144,7 +147,7 @@ Native AOT publish carries app-local ICU and starts (under `xvfb-run`), and fail
 the item catalog are out of sync with their generators. `test-cross-os` repeats the locked
 restore and runs the same three test projects on Windows and macOS runners, then packages each with its
 `deploy/` script and starts the result (the Linux-only checks stay in `build-test`), and `version-guard` fails if `<VersionPrefix>` is malformed or
-behind the latest release tag. Dependabot (`.github/dependabot.yml`) proposes NuGet and Actions
+behind the latest release tag, or if `global.json` pins an SDK a .NET security release has superseded. Dependabot (`.github/dependabot.yml`) proposes NuGet and Actions
 updates weekly; if one misses a lock file (dependabot-core#13950), CI fails it with `NU1004` — run
 `dotnet restore` on the branch and commit the lock. `release.yml` runs on a `vX.Y.Z`
 tag push **or** manual dispatch from `main` (which creates the tag); it refuses to build if the tag
