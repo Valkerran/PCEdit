@@ -80,8 +80,8 @@ The partial-stack move (issue #64, phase 3: choose how many of a stack the Move 
 added `Inv_DestNoRoom` ("…: {0} free, {1} to move."), `SelectInv_{Quantity,QuantityA11y,All,AllA11y}`
 (`{0}` = the stack size) and `SelectInv_MovedMany` ("Items moved to {1}: {0}.") — all
 machine-translated. Full and over-full destinations are not offered at all; a disabled one's
-screen-reader name ("…, room for {N}, …") is still built in English in
-`InventoryOptionView.AccessibleLabel` (see *Not yet localized*).
+screen-reader name ("…, room for {N}, …") was built in English until the Move-dialog filters
+(#208, below) localized it.
 
 The repair (issue #64, phase 6: trim over-full containers into a new copy of the save) added
 `Overview_AttentionRepair{,A11y}` and `Repair_*` — all machine-translated. `Repair_Preview` and
@@ -149,6 +149,14 @@ shown — machine-translated with each language's existing words from `Logistics
 reuses `SelectInv_Search` as its name. Issue #107 added `FilePicker_NotLocal`, shown when a picked
 file or save location has no path on this computer — machine-translated in each language's
 existing register (the du / tú / vous choice of its `OpenFile_DiscardBody`).
+
+The Move-dialog filters (v1.11.0, issue #208: type chips and a World filter, as on the
+Inventories page) reuse the page's `Inventories_Filter*`, `Inventories_World*` and
+`Inventories_Origin*` keys, and added `SelectInv_NoMatch` (shown when the search and filters hide
+every destination) and `SelectInv_Option{,NoRoom,Tag}A11y`, which build each destination's
+screen-reader name: label and capacity (`{0}, {1}`), or with the room left when it is too small
+(`{0}, room for {1}, {2}`), then each tag — origin, planet — appended by `{0}, {1}`. They are
+machine-translated; Japanese and Chinese use their own list separator (`、` / `，`).
 
 | Culture | Language | Reviewed |
 |---|---|---|
