@@ -78,7 +78,16 @@
                            IsVisible="{Binding HasNoDestinations}" />
                 <TextBlock Text="{m:Loc SelectInv_NoMatch}" Classes="caption" HorizontalAlignment="Center"
                            IsVisible="{Binding IsFilteredEmpty}" />
-                <ItemsControl ItemsSource="{Binding FilteredOptions}">
+                <!-- Virtualized: "All worlds" on a real multi-world save lists 800+ rows, and
+                     building every one froze the dialog for seconds. The panel realizes only the
+                     rows inside the outer scroll viewer's viewport; the code-behind keeps Tab
+                     moving through rows that are not built yet. -->
+                <ItemsControl x:Name="Destinations" ItemsSource="{Binding FilteredOptions}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <VirtualizingStackPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="models:InventoryOptionView">
                             <Button Classes="link" HorizontalAlignment="Stretch" Margin="0,0,0,6"
