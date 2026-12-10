@@ -314,9 +314,21 @@ filter, a `PlanetId` (via `IPlanetIndex`) for its world filter, and a `Container
 
 **`Services/IPlanetIndex` (`PlanetIndex`)** resolves the worlds in a save: `KnownPlanetIds()` is the
 ordered union of every `PlanetId` (metadata + terraformations + players), and `ResolvePlanetId(int?)`
-maps a `WorldObject.Planet` hash back to one of them through `PlanetHash.Of`. It backs both the
-Inventories "World" filter and the Teleport landmark-by-world filter; the `TeleportViewModel` planet
-dropdown also sources its list here.
+maps a `WorldObject.Planet` hash back to one of them through `PlanetHash.Of`. It backs the
+Inventories "World" filter, the Move dialog's World filter and the Teleport landmark-by-world filter;
+the `TeleportViewModel` planet dropdown also sources its list here. Both World filters build their
+entries with `WorldFilterOption.ListFor` ("All worlds", each planet in name order, then "Unknown
+world" when anything has none).
+
+**The Move dialog (`SelectInventoryViewModel`)** filters `GetDestinationOptions` the way the
+Inventories page filters its cards (#208): the page's `InventoryFilter` chips minus *Needs
+attention* (full destinations are never offered), and a World filter that opens on
+`IInventoryEditor.GetSourcePlanetId` — the planet of the inventory the item comes from — or on
+*All worlds* when that is null or the save has one world. Each `InventoryOptionView` carries its
+`PlanetId` and `Origin`; the view model sets `RequiredRoom`, `ShowPlanet` (true under *All worlds*
+on a multi-world save) and the localized `AccessibleName` on each row it shows.
+`IsFilteredEmpty` ("no destination matches") and `HasNoDestinations` ("none has room") are never
+both true. A fresh view model is made for each opening (transient), so filters always start reset.
 
 `OverviewViewModel.Players` exposes `PlayerOverviewRow` records (location / progress are
 pre-formatted single sentences via `ILocalizer.Format` — no fragment concatenation in XAML).
@@ -450,7 +462,11 @@ XAML notes:
   `_allGroups` into `Groups` in memory (`InventoryGroup.NarrowTo` / `.Kind`). A card's rows are
   `Stacks`, not items; its capacity badge takes the `overFull` / `nearLoadLimit` classes, and an
   origin tag ("Built by you" / "Map" / "Wreck") sits beside the inventory id. The glyphs for both
-  live in `App.axaml` (`OverFullGlyph`, `NearLoadLimitGlyph`, `BuiltGlyph`).
+  live in `App.axaml` (`OverFullGlyph`, `NearLoadLimitGlyph`, `BuiltGlyph`); the `Border.originTag`
+  styles live in `Styles/Controls.axaml`, shared with the Move dialog's rows.
+- The Move dialog's destination list is an `ItemsControl` in a `ScrollViewer`, so it does **not**
+  virtualize; its type and World filters usually keep it short. Its chips sit in a `WrapPanel`
+  so longer languages wrap at the 560 px window width.
 - `TextBox` placeholder is `PlaceholderText` (not the obsolete `Watermark`).
 
 ## Localization
